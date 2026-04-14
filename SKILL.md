@@ -9,7 +9,7 @@ description: 用自然语言修改 Zed 编辑器配置（settings/debug/keymap/t
 
 ## 命令
 
-- `/zed-config <需求>` — 默认模式，先询问作用域
+- `/zed-config <需求>` — 默认模式，先停下并做聊天式二选一作用域确认
 - `/zed-config -g <需求>` — 全局快捷模式，跳过询问，按全局处理
 
 ## 配置文件路径
@@ -46,7 +46,21 @@ description: 用自然语言修改 Zed 编辑器配置（settings/debug/keymap/t
 ### 3. 确定作用域
 
 - `-g` → 直接全局，跳过询问
-- 否则 → 先问："请选择作用域：1. 全局配置  2. 当前项目配置"
+- 否则 → 若目标同时支持 `global` 与 `project`，必须先停下，输出固定的聊天式二选一提示；在用户明确回复前，不得继续查白名单、生成 patch 或写入文件
+- 固定提示模板：
+
+```text
+请选择修改位置：
+1. 全局配置
+2. 当前项目配置
+
+请只回复 1 或 2。
+```
+
+- 将下列回答视为有效选择：
+  - `1` / `全局` / `全局配置` / `global`
+  - `2` / `当前项目` / `项目` / `当前项目配置` / `project`
+- 若用户回复仍然含糊（例如“都行”“你决定”），继续追问一次，不得自行代选
 - 某字段若在白名单标为 `scope: ["project"]` 仅项目（例如 `tasks`、`debuggers`）或 `scope: ["global"]` 仅全局，则忽略用户选择并提示原因
 - `keymap.json` 始终只存在于全局
 
@@ -135,6 +149,7 @@ Edit 的 `old_string` 取整个键值对包含尾逗号那一行以确保唯一�
 
 - 编造不存在的 Zed 字段或 action
 - 把快捷键请求错误写进 `settings.json`；把 task 写进 `debug.json`
+- 在作用域仍未确认时继续执行写入流程
 - 不确定语义直接落盘
 - 为一条小改动重写整个文件
 - 校验失败后保留损坏 JSON
@@ -149,5 +164,4 @@ references/
   zed-debug-map.json        # 4 adapters + 模板
   zed-tasks-map.json        # 任务字段 + 变量 + 7 模板
   recommendation-rules.json # global 7 项 + project 6 栈
-scripts/                    # 占位；agent 当前不调用
 ```

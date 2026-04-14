@@ -1,160 +1,183 @@
 # smart-zed-config
 
-> **English** · [中文](./README.zh-CN.md)
+> **中文** · [English](./README.en.md)
 
-A Claude Code / Codex skill that lets you edit [Zed](https://zed.dev) editor configuration in plain English (or Chinese). No more hunting through docs for the exact JSON key — just say what you want.
+一个给 Claude Code / Codex 等 agent 使用的 skill —— 用自然语言修改 [Zed](https://zed.dev) 编辑器配置。不用再翻文档查字段名、手写 JSON，说一句话就行。
 
 ```text
-/zed-config turn on autosave
-/zed-config -g enable format on save
-/zed-config bind ctrl+shift+c to new Agent thread
-/zed-config add a Python debug config for this project
-/zed-config recommend some good global settings
-/zed-config look at this project and suggest settings
+/zed-config 帮我打开自动保存
+/zed-config -g 帮我开启保存时自动格式化
+/zed-config 把 Claude Agent 新线程绑定到 ctrl+shift+c
+/zed-config 给当前项目新增一个 Python 调试配置
+/zed-config 推荐一些好用的全局设置
+/zed-config 看看这个项目需要什么配置
 ```
 
 ---
 
-## 1. What it does
+## 1. 能做什么
 
-`/zed-config` routes a natural-language request to the right Zed config file and applies a **minimal patch** — preserving your JSONC comments and unrelated keys.
+`/zed-config` 把自然语言需求正确路由到对应的 Zed 配置文件，并做**最小修改**——保留你原有的 JSONC 注释和其他字段。
 
-| You say | Target file | Example |
+| 你说的 | 落到哪 | 举例 |
 |---|---|---|
-| "autosave", "font size", "theme", "LSP" | `settings.json` | turn on autosave → `"autosave": "on_focus_change"` |
-| "debug this Python file" / "launch" / "attach" | `debug.json` | appends a `Debugpy` launch block |
-| "bind / unbind / rebind a shortcut" | `keymap.json` | inserts `"ctrl-shift-c": "agent::NewThread"` |
-| "run / build / test command" | `tasks.json` | appends a `cargo build` task |
+| "自动保存"、"字号"、"主题"、"LSP" | `settings.json` | 打开自动保存 → `"autosave": "on_focus_change"` |
+| "调 Python 当前文件"、"launch"、"attach" | `debug.json` | 追加一条 `Debugpy` launch 配置 |
+| "绑定 / 解绑 / 修改快捷键" | `keymap.json` | 插入 `"ctrl-shift-c": "agent::NewThread"` |
+| "运行 / 构建 / 测试 命令" | `tasks.json` | 追加一条 `cargo build` 任务 |
 
-Key properties:
+核心特性：
 
-- **Two scopes**: global (user-level, e.g. `~/.config/zed/settings.json`) or project (`.zed/settings.json` etc.). `-g` skips the prompt and forces global.
-- **Whitelist first, internet as fallback**: 194 settings fields, 518 keymap actions, 4 DAP adapters, 7 task templates are indexed locally. Only when a request is uncertain does the skill hit Zed's official docs.
-- **JSONC-safe edits**: modifications are string-level. Comments, trailing commas, and formatting are preserved.
-- **Two recommendation modes**:
-  - `global recommendation` for newcomers — outputs a curated list (autosave on focus change, format on save, relative line numbers, etc.) and waits for confirmation before writing.
-  - `project recommendation` — scans `package.json` / `tsconfig.json` / `pyproject.toml` / `Cargo.toml` / `go.mod` etc., matches to stack-specific rules, and suggests writes into `.zed/`.
-- **Zero runtime dependencies**: Claude uses Read / Edit / Grep / Glob / WebFetch. You do not need Python, Node, or jq installed.
-
----
-
-## 2. Install
-
-The skill lives under `~/.claude/skills/<name>/` on your machine. Pick one of:
-
-### Option A — Copy (simple, manual updates)
-
-```bash
-cp -r /path/to/smart-zed-config "$HOME/.claude/skills/zed-config"
-```
-
-### Option B — Clone (easy to update via `git pull`)
-
-```bash
-git clone https://github.com/Zyl0812/smart-zed-config-skill "$HOME/.claude/skills/zed-config"
-```
-
-### Option C — Junction on Windows (tracks a local checkout)
-
-```cmd
-mklink /J "%USERPROFILE%\.claude\skills\zed-config" "D:\path\to\smart-zed-config"
-```
-
-Then restart Claude Code, or run `/reload-plugins`.
-
-### Optional: expose as a real slash command
-
-If you want `/zed-config ...` to be a first-class slash command (not just a natural-language trigger), create `~/.claude/commands/zed-config.md` with one line:
-
-```markdown
-Invoke the zed-config skill with this request: $ARGUMENTS
-```
+- **两种作用域**：全局（用户级，如 `~/.config/zed/settings.json`）或项目级（`.zed/settings.json` 等）。`-g` 跳过询问直接按全局处理；未指定 `-g` 且该配置同时支持两种作用域时，agent 必须先弹出聊天式二选一提示。
+- **白名单优先，联网兜底**：本地索引了 194 个 settings 字段、518 个 keymap action、4 个 DAP adapter、7 个任务模板。只有当需求不明确时才会查 Zed 官方文档。
+- **JSONC 安全修改**：字符串级最小替换，不全量回写。注释、末尾逗号、原有格式都会保留。
+- **两档推荐**：
+  - **全局推荐**——面向新手开箱：自动保存、保存时格式化、相对行号等低风险项，列出来等你确认才写。
+  - **项目推荐**——扫 `package.json` / `tsconfig.json` / `pyproject.toml` / `Cargo.toml` / `go.mod` 识别栈，匹配规则后建议写入 `.zed/`。
+- **零运行时依赖**：Claude 用 Read / Edit / Grep / Glob / WebFetch 就够了。不需要装 Python、Node、jq。
 
 ---
 
-## 3. How to use
+## 2. 安装
 
-Once installed, any of these work:
+### 第 1 步：把仓库放到本地
 
-```text
-# Natural language (the skill's description matches)
-> Can you turn on Zed's autosave?
+任选一种：
 
-# Pseudo-command (as documented)
-> /zed-config turn on autosave
-
-# Explicit invocation
-> Use the zed-config skill to bind ctrl+shift+c to new Agent thread
+```bash
+git clone https://github.com/Zyl0812/smart-zed-config-skill
 ```
 
-### Worked example
+或直接下载 ZIP 解压。
+
+### 第 2 步：放进宿主的 skills 目录
+
+常见位置：
+
+- **Codex**：`~/.codex/skills/zed-config`
+- **Claude Code**：`~/.claude/skills/zed-config`
+
+也就是说，最终目录结构应当像这样：
 
 ```text
-> /zed-config turn on autosave
+~/.codex/skills/zed-config/
+  SKILL.md
+  references/
+```
 
-Please choose the scope:
-  1. Global config
-  2. This project
+或：
+
+```text
+~/.claude/skills/zed-config/
+  SKILL.md
+  references/
+```
+
+### 第 3 步：重载 agent
+
+- 有“重载 skills / reload”能力的宿主，执行一次重载
+- 没有的话，直接重启客户端
+
+### 第 4 步：验证是否生效
+
+装好后直接试一句：
+
+```text
+用 zed-config 这个 skill 帮我打开自动保存
+```
+
+如果你的宿主支持把 skill 名当成伪命令，也可以试：
+
+```text
+/zed-config 帮我打开自动保存
+```
+
+注意：
+
+- 本仓库**不需要**额外安装 Python、Node、jq
+- `/zed-config` 这种斜杠写法是否可直接识别，取决于宿主；不是所有 agent 客户端都会把它当成真正的 slash command
+- 即使宿主不支持 slash command，只要能匹配 `SKILL.md` 里的描述，自然语言调用也可以工作
+
+---
+
+## 3. 使用示例
+
+装完之后，以下方式都能触发：
+
+```text
+# 自然语言（匹配 SKILL.md 的 description）
+> 帮我把 Zed 的自动保存打开
+
+# 伪命令风格（文档写法）
+> /zed-config 打开自动保存
+
+# 显式调用
+> 用 zed-config 这个 skill 把 ctrl+shift+c 绑定到新建 Agent 线程
+```
+
+### 示例一：改单个字段
+
+```text
+> /zed-config 帮我打开自动保存
+
+请选择修改位置：
+  1. 全局配置
+  2. 当前项目
+
+请只回复 1 或 2。
 
 > 1
 
-✓ Edited ~/.config/zed/settings.json
+✓ 已修改 ~/.config/zed/settings.json
   - autosave: "off" → "on_focus_change"
-No restart required.
+无需重启。
 ```
 
-### Project-aware recommendations
+### 示例二：项目级智能推荐
 
 ```text
-> /zed-config look at this project and suggest settings
+> /zed-config 看看这个项目需要什么配置
 
-Detected: TypeScript + Tailwind CSS + Prettier
+检测到：TypeScript + Tailwind CSS + Prettier
 
-Suggested writes to .zed/settings.json:
-  • TS/TSX/JS formatter → prettier, format_on_save: on
-  • HTML/TSX language_servers += tailwindcss-language-server
+建议写入 .zed/settings.json：
+  • TS/TSX/JS 的 formatter 指向 prettier，保存时格式化
+  • HTML/TSX 的 language_servers 追加 tailwindcss-language-server
 
-Apply all? [y/n]
+是否全部应用？[y/n]
 ```
 
-### Global beginner pack
+### 示例三：新手全局推荐包
 
 ```text
-> /zed-config -g recommend some good global settings
+> /zed-config -g 推荐一些好用的全局设置
 
-Recommendations (7 low-risk items):
-  • autosave on focus change
-  • format on save
-  • relative line numbers
-  • code ligatures on
-  • confirm before quit
-  • wrap guide at 100
-  • trim trailing whitespace + final newline
+为您推荐 7 个低风险配置：
+  • 失去焦点时自动保存
+  • 保存时自动格式化
+  • 相对行号
+  • 开启代码连字
+  • 退出前确认
+  • 换行参考线 100
+  • 保存时去行尾空白 + 补末尾换行
 
-Apply all / pick some / cancel?
+全部应用 / 挑几个 / 取消？
 ```
 
 ---
 
-## Safety rails
+## 安全保障
 
-The skill will refuse to:
+skill 会**拒绝**做这些事：
 
-- invent a Zed field that doesn't exist in the whitelist or official docs
-- write a shortcut into `settings.json`, or a task into `debug.json` (routing errors)
-- keep a broken file around on validation failure — it rolls back
-- batch-write recommendations without your confirmation
-
----
-
-## Repository
-
-- Source: <https://github.com/Zyl0812/smart-zed-config-skill>
-- Agent runbook: [`SKILL.md`](./SKILL.md)
-- Whitelists: [`references/`](./references/)
+- 编造白名单与官方文档都没有的 Zed 字段
+- 把快捷键请求写进 `settings.json`，或把任务写进 `debug.json`（路由错误）
+- 在作用域还没确认时继续往下写文件
+- 校验失败还保留损坏的 JSON——会立即回滚
+- 未经你确认就批量写入推荐项
 
 ---
 
-## License
+## 许可
 
-See repository.
+见仓库根目录。

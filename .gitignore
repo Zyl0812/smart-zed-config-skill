@@ -4,3 +4,7 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+AGENTS.md
+CLAUDE.md
+raw/
+tests/

@@ -12,8 +12,7 @@ skill 入口：`SKILL.md`（YAML frontmatter + agent 可直接执行的九步 ru
 目前状态：
 - `references/` 5 份白名单均已填充（settings 194 字段 / keymap 518 action / debug 4 adapters / tasks 7 模板 / recommendation global 7 + project 6）
 - `SKILL.md` 是 agent 可直接执行的九步 runbook
-- `scripts/*.py` 仍是骨架（未来 CI/CLI 的占位），agent 不依赖
-- 仓库根目录的 `zed_default_settings.json` / `zed_default_keymap.json` 保留为上游来源
+- `raw/zed_default_settings.json` / `raw/zed_default_keymap.json` 保留为上游来源
 
 **运行时依赖**：零。agent 用 Read / Edit / Grep / Glob / WebFetch 就能完成 `/zed-config` 的所有步骤。用户下载 skill 无需安装 Python / node / jq。
 
@@ -28,7 +27,7 @@ skill 入口：`SKILL.md`（YAML frontmatter + agent 可直接执行的九步 ru
   └─ 解析意图（中文别名 / 英文别名）
      └─ 决定落到哪一类文件      ← SKILL.md 路由表
         settings.json | debug.json | keymap.json | tasks.json
-     └─ 决定作用域               ← -g 跳过询问
+     └─ 决定作用域               ← -g 跳过询问；否则先做聊天式二选一确认
         全局（用户级） | 项目级（.zed/）
   └─ 查白名单                    ← references/ 五个 JSON
      未命中 → 联网兜底（Zed 官方文档；否则拒绝写入）
@@ -41,15 +40,15 @@ skill 入口：`SKILL.md`（YAML frontmatter + agent 可直接执行的九步 ru
 两条跨文件一致性约束：
 
 1. **路由 ↔ 白名单一一对应**：`settings.json` 路由的需求必须能在 `zed-settings-map.json` 命中；错路由（把快捷键写进 settings、把 task 写进 debug）是错误。
-2. **推荐系统两档**：`recommendation-rules.json` 的 `global` 面向新手开箱，默认写用户级；`project` 由 `detect_project_stack.py` 识别栈后匹配，默认写 `.zed/`，不得污染全局。
+2. **推荐系统两档**：`recommendation-rules.json` 的 `global` 面向新手开箱，默认写用户级；`project` 基于当前项目文件与依赖匹配规则，默认写 `.zed/`，不得污染全局。
 
 ## 编辑本仓库时的要点
 
 - 扩字段：按 `references/*.json` 里 `$entry_shape` / `$task_shape` / `$shape` 的形状追加到 `entries` / `actions` / `adapters` / `templates` / `items`，保持 schema 一致。每条尽量带 `docs` 链接，便于将来核验。
-- 实现脚本：签名已在 docstring 里约定，先补实现再动签名；跨脚本契约（例如 `validate_semantics(kind, data)` 的 `kind ∈ {settings, debug, keymap, tasks}`）不要擅自改。
+- 修改规则或白名单时，先保证 `SKILL.md` 的执行流程与 `references/*.json` 的 shape 一致，再补充示例或说明。
 - 修改 skill 行为：改 `SKILL.md`；`description` 字段是 agent 触发依据，改动要谨慎。
 - 不要在本仓库里放 Zed 的真实配置样例落盘——这里只是 skill 的源码，不是使用方的 `.zed/`。
 
 ## 常用命令
 
-当前无构建 / 测试工具链。`scripts/` 只是 Python 模块（Python ≥ 3.10，使用了 `tuple[...] | None` 语法），目前没有 CLI 入口。后续若添加测试或 CLI，再在此处补充。
+当前无构建 / 测试工具链。仓库当前不包含运行时脚本；维护入口就是 `SKILL.md` 与 `references/`。后续若添加测试或 CLI，再在此处补充。
