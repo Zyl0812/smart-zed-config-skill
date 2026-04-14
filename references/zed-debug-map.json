@@ -1,0 +1,89 @@
+{
+  "$schema_version": "0.2",
+  "$description": "Zed debug.json 白名单：DAP adapters、request 类型、最小必填字段、模板。Zed 的 debug.json 根是一个对象数组，每一项是一个可启动的调试配置。",
+  "$docs": "https://zed.dev/docs/debugger",
+  "$entry_shape": {
+    "adapter": "adapter 名称",
+    "aliases_zh": "string[]",
+    "aliases_en": "string[]",
+    "request": ["launch", "attach"],
+    "required": "string[] — launch 所需最小必填字段",
+    "required_attach": "string[] — attach 所需最小必填字段",
+    "optional": "string[]",
+    "template": "object — 可直接写入 debug.json 的最小模板",
+    "docs": "参考 URL"
+  },
+  "adapters": [
+    {
+      "adapter": "CodeLLDB",
+      "aliases_zh": ["C 调试", "C++ 调试", "Rust 调试", "LLDB"],
+      "aliases_en": ["c", "cpp", "c++", "rust", "lldb"],
+      "request": ["launch", "attach"],
+      "required": ["program"],
+      "required_attach": ["pid"],
+      "optional": ["args", "cwd", "env", "stopOnEntry", "terminal"],
+      "template": {
+        "label": "Debug binary",
+        "adapter": "CodeLLDB",
+        "request": "launch",
+        "program": "${ZED_WORKTREE_ROOT}/target/debug/${ZED_WORKTREE_NAME}",
+        "args": [],
+        "cwd": "${ZED_WORKTREE_ROOT}"
+      },
+      "docs": "https://zed.dev/docs/debugger"
+    },
+    {
+      "adapter": "Debugpy",
+      "aliases_zh": ["Python 调试", "调 Python"],
+      "aliases_en": ["python", "debugpy"],
+      "request": ["launch", "attach"],
+      "required": ["program"],
+      "required_attach": ["connect"],
+      "optional": ["args", "cwd", "env", "console", "justMyCode", "stopOnEntry"],
+      "template": {
+        "label": "Debug current file",
+        "adapter": "Debugpy",
+        "request": "launch",
+        "program": "${ZED_FILE}",
+        "cwd": "${ZED_WORKTREE_ROOT}",
+        "console": "integratedTerminal"
+      },
+      "docs": "https://zed.dev/docs/debugger"
+    },
+    {
+      "adapter": "JavaScript",
+      "aliases_zh": ["Node 调试", "JS 调试", "TS 调试"],
+      "aliases_en": ["node", "javascript", "typescript", "js", "ts"],
+      "request": ["launch", "attach"],
+      "required": ["program"],
+      "required_attach": ["port"],
+      "optional": ["args", "cwd", "env", "runtimeExecutable", "skipFiles", "sourceMaps"],
+      "template": {
+        "label": "Debug Node",
+        "adapter": "JavaScript",
+        "request": "launch",
+        "program": "${ZED_FILE}",
+        "cwd": "${ZED_WORKTREE_ROOT}"
+      },
+      "docs": "https://zed.dev/docs/debugger"
+    },
+    {
+      "adapter": "Delve",
+      "aliases_zh": ["Go 调试"],
+      "aliases_en": ["go", "delve", "dlv"],
+      "request": ["launch", "attach"],
+      "required": ["program"],
+      "required_attach": ["processId"],
+      "optional": ["args", "cwd", "env", "mode", "buildFlags"],
+      "template": {
+        "label": "Debug Go",
+        "adapter": "Delve",
+        "request": "launch",
+        "program": "${ZED_WORKTREE_ROOT}",
+        "cwd": "${ZED_WORKTREE_ROOT}",
+        "mode": "debug"
+      },
+      "docs": "https://zed.dev/docs/debugger"
+    }
+  ]
+}

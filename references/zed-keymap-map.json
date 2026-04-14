@@ -1,0 +1,3405 @@
+{
+  "$schema_version": "0.2",
+  "$description": "Zed keymap.json 白名单。从官方默认 keymap 提取全部 action；高频项补充中文别名。",
+  "$docs": "https://zed.dev/docs/key-bindings",
+  "$entry_shape": {
+    "action": "ns::Name",
+    "namespace": "ns",
+    "aliases_zh": "string[]",
+    "docs": "参考 URL"
+  },
+  "$namespace_index": {
+    "agent": 44,
+    "agents_sidebar": 4,
+    "app_menu": 3,
+    "assistant": 1,
+    "branch_picker": 2,
+    "branches": 1,
+    "buffer_search": 4,
+    "channel_modal": 1,
+    "collab_panel": 7,
+    "command_palette": 1,
+    "console": 1,
+    "debug_panel": 1,
+    "debugger": 15,
+    "dev": 3,
+    "diagnostics": 2,
+    "edit_prediction": 1,
+    "editor": 145,
+    "encoding_selector": 1,
+    "file_finder": 4,
+    "git": 32,
+    "git_panel": 7,
+    "git_picker": 3,
+    "go_to_line": 1,
+    "image_viewer": 5,
+    "inline_assistant": 2,
+    "keymap_editor": 8,
+    "keystroke_input": 3,
+    "language_selector": 1,
+    "lsp_tool": 1,
+    "markdown": 12,
+    "menu": 10,
+    "multi_workspace": 2,
+    "new_process_modal": 4,
+    "notebook": 8,
+    "onboarding": 3,
+    "outline": 1,
+    "outline_panel": 6,
+    "pane": 22,
+    "picker": 2,
+    "project_panel": 19,
+    "project_search": 4,
+    "project_symbols": 1,
+    "projects": 2,
+    "recent_projects": 1,
+    "repl": 2,
+    "rules_library": 2,
+    "search": 13,
+    "settings_editor": 14,
+    "settings_profile_selector": 1,
+    "stash_picker": 2,
+    "svg": 2,
+    "tab_switcher": 2,
+    "task": 2,
+    "terminal": 14,
+    "terminal_panel": 1,
+    "theme": 1,
+    "theme_selector": 1,
+    "toast": 1,
+    "toolchain": 1,
+    "variable_list": 7,
+    "welcome": 1,
+    "workspace": 36,
+    "zed": 14
+  },
+  "actions": [
+    {
+      "action": "agent::AddSelectionToThread",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::AllowAlways",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::AllowOnce",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::Chat",
+      "namespace": "agent",
+      "aliases_zh": [
+        "发送到 Agent"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ChatWithFollow",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ClearMessageQueue",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ContinueThread",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::CycleFavoriteModels",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::CycleModeSelector",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::CycleNextInlineAssist",
+      "namespace": "agent",
+      "aliases_zh": [
+        "下一个内联助手"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::CyclePreviousInlineAssist",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::CycleStartThreadIn",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::CycleThinkingEffort",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::EditFirstQueuedMessage",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ExpandMessageEditor",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::Keep",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::KeepAll",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ManageProfiles",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::NewExternalAgentThread",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::NewThread",
+      "namespace": "agent",
+      "aliases_zh": [
+        "新建 Agent 线程",
+        "新建 AI 会话"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::OpenAddContextMenu",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::OpenAgentDiff",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::OpenHistory",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::OpenPermissionDropdown",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::OpenRulesLibrary",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::OpenSettings",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::PasteRaw",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::Reject",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::RejectAll",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::RejectOnce",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::RemoveFirstQueuedMessage",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::RemoveSelectedThread",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::SendImmediately",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::SendNextQueuedMessage",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ToggleFastMode",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ToggleFocus",
+      "namespace": "agent",
+      "aliases_zh": [
+        "聚焦 Agent 面板"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ToggleModelSelector",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ToggleNavigationMenu",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ToggleNewThreadMenu",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ToggleOptionsMenu",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ToggleProfileSelector",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ToggleThinkingEffortMenu",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::ToggleThinkingMode",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agent::UndoLastReject",
+      "namespace": "agent",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agents_sidebar::FocusSidebarFilter",
+      "namespace": "agents_sidebar",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agents_sidebar::NewThreadInGroup",
+      "namespace": "agents_sidebar",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agents_sidebar::ToggleArchive",
+      "namespace": "agents_sidebar",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "agents_sidebar::ToggleThreadSwitcher",
+      "namespace": "agents_sidebar",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "app_menu::ActivateMenuLeft",
+      "namespace": "app_menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "app_menu::ActivateMenuRight",
+      "namespace": "app_menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "app_menu::OpenApplicationMenu",
+      "namespace": "app_menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "assistant::InlineAssist",
+      "namespace": "assistant",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "branch_picker::DeleteBranch",
+      "namespace": "branch_picker",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "branch_picker::FilterRemotes",
+      "namespace": "branch_picker",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "branches::OpenRecent",
+      "namespace": "branches",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "buffer_search::Deploy",
+      "namespace": "buffer_search",
+      "aliases_zh": [
+        "缓冲区搜索"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "buffer_search::DeployReplace",
+      "namespace": "buffer_search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "buffer_search::Dismiss",
+      "namespace": "buffer_search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "buffer_search::FocusEditor",
+      "namespace": "buffer_search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "channel_modal::ToggleMode",
+      "namespace": "channel_modal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "collab_panel::InsertSpace",
+      "namespace": "collab_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "collab_panel::MoveChannelDown",
+      "namespace": "collab_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "collab_panel::MoveChannelUp",
+      "namespace": "collab_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "collab_panel::OpenSelectedChannelNotes",
+      "namespace": "collab_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "collab_panel::Remove",
+      "namespace": "collab_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "collab_panel::ToggleFocus",
+      "namespace": "collab_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "collab_panel::ToggleSelectedChannelFavorite",
+      "namespace": "collab_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "command_palette::Toggle",
+      "namespace": "command_palette",
+      "aliases_zh": [
+        "命令面板"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "console::WatchExpression",
+      "namespace": "console",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debug_panel::ToggleFocus",
+      "namespace": "debug_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::Continue",
+      "namespace": "debugger",
+      "aliases_zh": [
+        "继续"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::NextBreakpointProperty",
+      "namespace": "debugger",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::Pause",
+      "namespace": "debugger",
+      "aliases_zh": [
+        "暂停调试"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::PreviousBreakpointProperty",
+      "namespace": "debugger",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::Rerun",
+      "namespace": "debugger",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::RerunSession",
+      "namespace": "debugger",
+      "aliases_zh": [
+        "重新运行"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::Start",
+      "namespace": "debugger",
+      "aliases_zh": [
+        "开始调试"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::StepOut",
+      "namespace": "debugger",
+      "aliases_zh": [
+        "单步跳出"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::StepOver",
+      "namespace": "debugger",
+      "aliases_zh": [
+        "单步跳过"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::Stop",
+      "namespace": "debugger",
+      "aliases_zh": [
+        "停止调试"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::ToggleEnableBreakpoint",
+      "namespace": "debugger",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::ToggleExpandItem",
+      "namespace": "debugger",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::ToggleSessionPicker",
+      "namespace": "debugger",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::ToggleThreadPicker",
+      "namespace": "debugger",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "debugger::UnsetBreakpoint",
+      "namespace": "debugger",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "dev::EditPredictionContextGoBack",
+      "namespace": "dev",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "dev::EditPredictionContextGoForward",
+      "namespace": "dev",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "dev::ToggleInspector",
+      "namespace": "dev",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "diagnostics::Deploy",
+      "namespace": "diagnostics",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "diagnostics::ToggleDiagnosticsRefresh",
+      "namespace": "diagnostics",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "edit_prediction::ToggleMenu",
+      "namespace": "edit_prediction",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::AcceptEditPrediction",
+      "namespace": "editor",
+      "aliases_zh": [
+        "接受编辑预测"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::AcceptNextLineEditPrediction",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::AcceptNextWordEditPrediction",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::AddSelectionAbove",
+      "namespace": "editor",
+      "aliases_zh": [
+        "在上方添加光标"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::AddSelectionBelow",
+      "namespace": "editor",
+      "aliases_zh": [
+        "在下方添加光标"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Backspace",
+      "namespace": "editor",
+      "aliases_zh": [
+        "退格"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Backtab",
+      "namespace": "editor",
+      "aliases_zh": [
+        "反向缩进"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::BlameHover",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Cancel",
+      "namespace": "editor",
+      "aliases_zh": [
+        "取消"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ComposeCompletion",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ConfirmCodeAction",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ConfirmCompletion",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ConfirmCompletionReplace",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ConfirmRename",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ContextMenuFirst",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ContextMenuLast",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ContextMenuNext",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ContextMenuPrevious",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Copy",
+      "namespace": "editor",
+      "aliases_zh": [
+        "复制"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::CopyPath",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Cut",
+      "namespace": "editor",
+      "aliases_zh": [
+        "剪切"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Delete",
+      "namespace": "editor",
+      "aliases_zh": [
+        "删除"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::DeleteLine",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::DeleteToNextSubwordEnd",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::DeleteToNextWordEnd",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::DeleteToPreviousSubwordStart",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::DeleteToPreviousWordStart",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::DisplayCursorNames",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::DuplicateLineDown",
+      "namespace": "editor",
+      "aliases_zh": [
+        "向下复制行"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::DuplicateLineUp",
+      "namespace": "editor",
+      "aliases_zh": [
+        "向上复制行"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::EditLogBreakpoint",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ExpandAllDiffHunks",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ExpandExcerpts",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FindAllReferences",
+      "namespace": "editor",
+      "aliases_zh": [
+        "查找所有引用"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Fold",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldAll",
+      "namespace": "editor",
+      "aliases_zh": [
+        "全部折叠"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldAtLevel_1",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldAtLevel_2",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldAtLevel_3",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldAtLevel_4",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldAtLevel_5",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldAtLevel_6",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldAtLevel_7",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldAtLevel_8",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldAtLevel_9",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FoldRecursive",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Format",
+      "namespace": "editor",
+      "aliases_zh": [
+        "格式化"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::FormatSelections",
+      "namespace": "editor",
+      "aliases_zh": [
+        "格式化选区"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::GoToDefinition",
+      "namespace": "editor",
+      "aliases_zh": [
+        "跳转到定义"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::GoToDefinitionSplit",
+      "namespace": "editor",
+      "aliases_zh": [
+        "拆分视图跳转到定义"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::GoToDiagnostic",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::GoToHunk",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::GoToImplementation",
+      "namespace": "editor",
+      "aliases_zh": [
+        "跳转到实现"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::GoToNextChange",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::GoToPreviousChange",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::GoToPreviousDiagnostic",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::GoToPreviousHunk",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Hover",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Indent",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::JoinLines",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::LineDown",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::LineUp",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveDown",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveLeft",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveLineDown",
+      "namespace": "editor",
+      "aliases_zh": [
+        "向下移动行"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveLineUp",
+      "namespace": "editor",
+      "aliases_zh": [
+        "向上移动行"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MovePageDown",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MovePageUp",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveRight",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveToBeginning",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveToBeginningOfLine",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveToEnclosingBracket",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveToEnd",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveToEndOfLine",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveToNextSubwordEnd",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveToNextWordEnd",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveToPreviousSubwordStart",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveToPreviousWordStart",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::MoveUp",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Newline",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::NewlineAbove",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::NewlineBelow",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::NextEditPrediction",
+      "namespace": "editor",
+      "aliases_zh": [
+        "下一个编辑预测"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::NextSnippetTabstop",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::OpenContextMenu",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::OpenExcerpts",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::OpenExcerptsSplit",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::OpenSelectionsInMultibuffer",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::OrganizeImports",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Outdent",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::PageDown",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::PageUp",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Paste",
+      "namespace": "editor",
+      "aliases_zh": [
+        "粘贴"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::PreviousEditPrediction",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::PreviousSnippetTabstop",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Redo",
+      "namespace": "editor",
+      "aliases_zh": [
+        "重做"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::RedoSelection",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Rename",
+      "namespace": "editor",
+      "aliases_zh": [
+        "重命名符号"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::RevealInFileManager",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Rewrap",
+      "namespace": "editor",
+      "aliases_zh": [
+        "重新换行"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectAll",
+      "namespace": "editor",
+      "aliases_zh": [
+        "全选"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectAllMatches",
+      "namespace": "editor",
+      "aliases_zh": [
+        "选中所有匹配"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectDown",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectEnclosingSymbol",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectLargerSyntaxNode",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectLeft",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectLine",
+      "namespace": "editor",
+      "aliases_zh": [
+        "选择当前行"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectNext",
+      "namespace": "editor",
+      "aliases_zh": [
+        "选中下一个匹配"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectPageDown",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectPageUp",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectPrevious",
+      "namespace": "editor",
+      "aliases_zh": [
+        "选中上一个匹配"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectRight",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectSmallerSyntaxNode",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectToBeginning",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectToBeginningOfLine",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectToEnd",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectToEndOfLine",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectToNextSubwordEnd",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectToNextWordEnd",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectToPreviousSubwordStart",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectToPreviousWordStart",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SelectUp",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ShowCharacterPalette",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ShowCompletions",
+      "namespace": "editor",
+      "aliases_zh": [
+        "显示补全"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ShowEditPrediction",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ShowSignatureHelp",
+      "namespace": "editor",
+      "aliases_zh": [
+        "显示签名帮助"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ShowWordCompletions",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SignatureHelpNext",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::SignatureHelpPrevious",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Tab",
+      "namespace": "editor",
+      "aliases_zh": [
+        "Tab 缩进"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ToggleBreakpoint",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ToggleCodeActions",
+      "namespace": "editor",
+      "aliases_zh": [
+        "显示代码动作"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ToggleComments",
+      "namespace": "editor",
+      "aliases_zh": [
+        "切换注释"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ToggleEditPrediction",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ToggleFold",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ToggleFoldAll",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ToggleInlayHints",
+      "namespace": "editor",
+      "aliases_zh": [
+        "切换内嵌提示"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ToggleLineNumbers",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ToggleSelectedDiffHunks",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::ToggleSoftWrap",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::Undo",
+      "namespace": "editor",
+      "aliases_zh": [
+        "撤销"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::UndoSelection",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::UnfoldAll",
+      "namespace": "editor",
+      "aliases_zh": [
+        "全部展开"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::UnfoldLines",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "editor::UnfoldRecursive",
+      "namespace": "editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "encoding_selector::Toggle",
+      "namespace": "encoding_selector",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "file_finder::SelectPrevious",
+      "namespace": "file_finder",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "file_finder::Toggle",
+      "namespace": "file_finder",
+      "aliases_zh": [
+        "快速打开文件"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "file_finder::ToggleFilterMenu",
+      "namespace": "file_finder",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "file_finder::ToggleSplitMenu",
+      "namespace": "file_finder",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::Amend",
+      "namespace": "git",
+      "aliases_zh": [
+        "修订上一次提交"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::ApplyCurrentStash",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::Blame",
+      "namespace": "git",
+      "aliases_zh": [
+        "显示 blame"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::Cancel",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::Commit",
+      "namespace": "git",
+      "aliases_zh": [
+        "提交"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::DeleteWorktree",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::Diff",
+      "namespace": "git",
+      "aliases_zh": [
+        "打开差异视图"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::DropCurrentStash",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::Fetch",
+      "namespace": "git",
+      "aliases_zh": [
+        "拉取远端更新"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::ForcePush",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::GenerateCommitMessage",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::OpenModifiedFiles",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::PopCurrentStash",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::Pull",
+      "namespace": "git",
+      "aliases_zh": [
+        "拉取"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::PullRebase",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::Push",
+      "namespace": "git",
+      "aliases_zh": [
+        "推送"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::Restore",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::RestoreAndNext",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::RestoreFile",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::RestoreTrackedFiles",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::ReviewDiff",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::StageAll",
+      "namespace": "git",
+      "aliases_zh": [
+        "全部暂存"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::StageAndNext",
+      "namespace": "git",
+      "aliases_zh": [
+        "暂存并下一个"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::StageFile",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::StageRange",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::ToggleStaged",
+      "namespace": "git",
+      "aliases_zh": [
+        "切换暂存"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::TrashUntrackedFiles",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::UnstageAll",
+      "namespace": "git",
+      "aliases_zh": [
+        "全部取消暂存"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::UnstageAndNext",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::UnstageFile",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::WorktreeFromDefault",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git::WorktreeFromDefaultOnWindow",
+      "namespace": "git",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git_panel::CollapseSelectedEntry",
+      "namespace": "git_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git_panel::ExpandSelectedEntry",
+      "namespace": "git_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git_panel::FocusChanges",
+      "namespace": "git_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git_panel::FocusEditor",
+      "namespace": "git_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git_panel::NextEntry",
+      "namespace": "git_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git_panel::PreviousEntry",
+      "namespace": "git_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git_panel::ToggleFocus",
+      "namespace": "git_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git_picker::ActivateBranchesTab",
+      "namespace": "git_picker",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git_picker::ActivateStashTab",
+      "namespace": "git_picker",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "git_picker::ActivateWorktreesTab",
+      "namespace": "git_picker",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "go_to_line::Toggle",
+      "namespace": "go_to_line",
+      "aliases_zh": [
+        "跳转到行"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "image_viewer::FitToView",
+      "namespace": "image_viewer",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "image_viewer::ResetZoom",
+      "namespace": "image_viewer",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "image_viewer::ZoomIn",
+      "namespace": "image_viewer",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "image_viewer::ZoomOut",
+      "namespace": "image_viewer",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "image_viewer::ZoomToActualSize",
+      "namespace": "image_viewer",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "inline_assistant::ThumbsDownResult",
+      "namespace": "inline_assistant",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "inline_assistant::ThumbsUpResult",
+      "namespace": "inline_assistant",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keymap_editor::CopyAction",
+      "namespace": "keymap_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keymap_editor::CopyContext",
+      "namespace": "keymap_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keymap_editor::CreateBinding",
+      "namespace": "keymap_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keymap_editor::EditBinding",
+      "namespace": "keymap_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keymap_editor::OpenCreateKeybindingModal",
+      "namespace": "keymap_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keymap_editor::ShowMatchingKeybinds",
+      "namespace": "keymap_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keymap_editor::ToggleConflictFilter",
+      "namespace": "keymap_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keymap_editor::ToggleKeystrokeSearch",
+      "namespace": "keymap_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keystroke_input::ClearKeystrokes",
+      "namespace": "keystroke_input",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keystroke_input::StartRecording",
+      "namespace": "keystroke_input",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "keystroke_input::StopRecording",
+      "namespace": "keystroke_input",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "language_selector::Toggle",
+      "namespace": "language_selector",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "lsp_tool::ToggleMenu",
+      "namespace": "lsp_tool",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::Copy",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::CopyAsMarkdown",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::OpenPreview",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::OpenPreviewToTheSide",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::ScrollDown",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::ScrollDownByItem",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::ScrollPageDown",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::ScrollPageUp",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::ScrollToBottom",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::ScrollToTop",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::ScrollUp",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "markdown::ScrollUpByItem",
+      "namespace": "markdown",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "menu::Cancel",
+      "namespace": "menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "menu::Confirm",
+      "namespace": "menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "menu::Restart",
+      "namespace": "menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "menu::SecondaryConfirm",
+      "namespace": "menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "menu::SelectChild",
+      "namespace": "menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "menu::SelectFirst",
+      "namespace": "menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "menu::SelectLast",
+      "namespace": "menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "menu::SelectNext",
+      "namespace": "menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "menu::SelectParent",
+      "namespace": "menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "menu::SelectPrevious",
+      "namespace": "menu",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "multi_workspace::FocusWorkspaceSidebar",
+      "namespace": "multi_workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "multi_workspace::ToggleWorkspaceSidebar",
+      "namespace": "multi_workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "new_process_modal::ActivateAttachTab",
+      "namespace": "new_process_modal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "new_process_modal::ActivateDebugTab",
+      "namespace": "new_process_modal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "new_process_modal::ActivateLaunchTab",
+      "namespace": "new_process_modal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "new_process_modal::ActivateTaskTab",
+      "namespace": "new_process_modal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "notebook::AddCodeBlock",
+      "namespace": "notebook",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "notebook::AddMarkdownBlock",
+      "namespace": "notebook",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "notebook::InterruptKernel",
+      "namespace": "notebook",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "notebook::MoveCellDown",
+      "namespace": "notebook",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "notebook::MoveCellUp",
+      "namespace": "notebook",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "notebook::RestartKernel",
+      "namespace": "notebook",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "notebook::Run",
+      "namespace": "notebook",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "notebook::RunAll",
+      "namespace": "notebook",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "onboarding::Finish",
+      "namespace": "onboarding",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "onboarding::OpenAccount",
+      "namespace": "onboarding",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "onboarding::SignIn",
+      "namespace": "onboarding",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "outline::Toggle",
+      "namespace": "outline",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "outline_panel::CollapseSelectedEntry",
+      "namespace": "outline_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "outline_panel::CopyPath",
+      "namespace": "outline_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "outline_panel::ExpandSelectedEntry",
+      "namespace": "outline_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "outline_panel::OpenSelectedEntry",
+      "namespace": "outline_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "outline_panel::RevealInFileManager",
+      "namespace": "outline_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "outline_panel::ToggleFocus",
+      "namespace": "outline_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::ActivateItem",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::ActivateLastItem",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::ActivateNextItem",
+      "namespace": "pane",
+      "aliases_zh": [
+        "激活下一个标签"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::ActivatePreviousItem",
+      "namespace": "pane",
+      "aliases_zh": [
+        "激活上一个标签"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::CloseActiveItem",
+      "namespace": "pane",
+      "aliases_zh": [
+        "关闭当前标签"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::CloseAllItems",
+      "namespace": "pane",
+      "aliases_zh": [
+        "关闭所有标签"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::CloseCleanItems",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::CloseItemsToTheLeft",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::CloseItemsToTheRight",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::CloseOtherItems",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::DeploySearch",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::GoBack",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::GoForward",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::ReopenClosedItem",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::RevealInProjectPanel",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::SplitDown",
+      "namespace": "pane",
+      "aliases_zh": [
+        "向下拆分"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::SplitLeft",
+      "namespace": "pane",
+      "aliases_zh": [
+        "向左拆分"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::SplitRight",
+      "namespace": "pane",
+      "aliases_zh": [
+        "向右拆分"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::SplitUp",
+      "namespace": "pane",
+      "aliases_zh": [
+        "向上拆分"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::SwapItemLeft",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::SwapItemRight",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "pane::TogglePinTab",
+      "namespace": "pane",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "picker::ConfirmCompletion",
+      "namespace": "picker",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "picker::ConfirmInput",
+      "namespace": "picker",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::CollapseAllEntries",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::CollapseSelectedEntry",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::CompareMarkedFiles",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::Copy",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::CopyPath",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::Cut",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::Delete",
+      "namespace": "project_panel",
+      "aliases_zh": [
+        "删除"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::ExpandSelectedEntry",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::NewDirectory",
+      "namespace": "project_panel",
+      "aliases_zh": [
+        "项目面板新建目录"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::NewFile",
+      "namespace": "project_panel",
+      "aliases_zh": [
+        "项目面板新建文件"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::NewSearchInDirectory",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::Open",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::OpenWithSystem",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::Paste",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::Rename",
+      "namespace": "project_panel",
+      "aliases_zh": [
+        "重命名"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::RevealInFileManager",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::ToggleFocus",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::Trash",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_panel::Undo",
+      "namespace": "project_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_search::SearchInNew",
+      "namespace": "project_search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_search::ToggleAllSearchResults",
+      "namespace": "project_search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_search::ToggleFilters",
+      "namespace": "project_search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_search::ToggleFocus",
+      "namespace": "project_search",
+      "aliases_zh": [
+        "项目范围搜索"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "project_symbols::Toggle",
+      "namespace": "project_symbols",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "projects::OpenRecent",
+      "namespace": "projects",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "projects::OpenRemote",
+      "namespace": "projects",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "recent_projects::ToggleActionsMenu",
+      "namespace": "recent_projects",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "repl::Run",
+      "namespace": "repl",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "repl::RunInPlace",
+      "namespace": "repl",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "rules_library::NewRule",
+      "namespace": "rules_library",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "rules_library::ToggleDefaultRule",
+      "namespace": "rules_library",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::FocusSearch",
+      "namespace": "search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::NextHistoryQuery",
+      "namespace": "search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::PreviousHistoryQuery",
+      "namespace": "search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::ReplaceAll",
+      "namespace": "search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::ReplaceNext",
+      "namespace": "search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::SelectAllMatches",
+      "namespace": "search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::SelectNextMatch",
+      "namespace": "search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::SelectPreviousMatch",
+      "namespace": "search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::ToggleCaseSensitive",
+      "namespace": "search",
+      "aliases_zh": [
+        "搜索切换大小写"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::ToggleRegex",
+      "namespace": "search",
+      "aliases_zh": [
+        "搜索正则模式"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::ToggleReplace",
+      "namespace": "search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::ToggleSelection",
+      "namespace": "search",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "search::ToggleWholeWord",
+      "namespace": "search",
+      "aliases_zh": [
+        "搜索整词匹配"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::CollapseNavEntry",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::ExpandNavEntry",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::FocusFile",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::FocusFirstNavEntry",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::FocusLastNavEntry",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::FocusNextFile",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::FocusNextNavEntry",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::FocusNextRootNavEntry",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::FocusPreviousFile",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::FocusPreviousNavEntry",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::FocusPreviousRootNavEntry",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::Minimize",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::OpenCurrentFile",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_editor::ToggleFocusNav",
+      "namespace": "settings_editor",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "settings_profile_selector::Toggle",
+      "namespace": "settings_profile_selector",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "stash_picker::DropStashItem",
+      "namespace": "stash_picker",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "stash_picker::ShowStashItem",
+      "namespace": "stash_picker",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "svg::OpenPreview",
+      "namespace": "svg",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "svg::OpenPreviewToTheSide",
+      "namespace": "svg",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "tab_switcher::CloseSelectedItem",
+      "namespace": "tab_switcher",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "tab_switcher::Toggle",
+      "namespace": "tab_switcher",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "task::Rerun",
+      "namespace": "task",
+      "aliases_zh": [
+        "重新运行上次任务"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "task::Spawn",
+      "namespace": "task",
+      "aliases_zh": [
+        "运行任务"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::Clear",
+      "namespace": "terminal",
+      "aliases_zh": [
+        "清屏"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::Copy",
+      "namespace": "terminal",
+      "aliases_zh": [
+        "终端复制"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::Paste",
+      "namespace": "terminal",
+      "aliases_zh": [
+        "终端粘贴"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::RerunTask",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::ScrollLineDown",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::ScrollLineUp",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::ScrollPageDown",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::ScrollPageUp",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::ScrollToBottom",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::ScrollToTop",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::SendKeystroke",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::SendText",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::ShowCharacterPalette",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal::ToggleViMode",
+      "namespace": "terminal",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "terminal_panel::Toggle",
+      "namespace": "terminal_panel",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "theme::ToggleMode",
+      "namespace": "theme",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "theme_selector::Toggle",
+      "namespace": "theme_selector",
+      "aliases_zh": [
+        "切换主题"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "toast::RunAction",
+      "namespace": "toast",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "toolchain::AddToolchain",
+      "namespace": "toolchain",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "variable_list::AddWatch",
+      "namespace": "variable_list",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "variable_list::CollapseSelectedEntry",
+      "namespace": "variable_list",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "variable_list::CopyVariableName",
+      "namespace": "variable_list",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "variable_list::CopyVariableValue",
+      "namespace": "variable_list",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "variable_list::EditVariable",
+      "namespace": "variable_list",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "variable_list::ExpandSelectedEntry",
+      "namespace": "variable_list",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "variable_list::RemoveWatch",
+      "namespace": "variable_list",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "welcome::OpenRecentProject",
+      "namespace": "welcome",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ActivatePane",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ActivatePaneDown",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ActivatePaneLeft",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ActivatePaneRight",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ActivatePaneUp",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::AddFolderToProject",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::CloseActiveDock",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::CloseAllItemsAndPanes",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::CloseInactiveTabsAndPanes",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::CloseWindow",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "关闭窗口"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::CopyRelativePath",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::DecreaseActiveDockSize",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::FollowNextCollaborator",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "跟随下一个协作者"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::IncreaseActiveDockSize",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::NewFile",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "新建文件"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::NewTerminal",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "新建终端"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::NewWindow",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::Open",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "打开文件或目录"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::OpenFiles",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "打开文件"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ResetActiveDockSize",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ResetOpenDocksSize",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::Save",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "保存"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::SaveAll",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "全部保存"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::SaveAs",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "另存为"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::SaveWithoutFormat",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::SwapPaneDown",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::SwapPaneLeft",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::SwapPaneRight",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::SwapPaneUp",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ToggleAllDocks",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ToggleBottomDock",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "切换底部停靠"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ToggleLeftDock",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "切换左侧停靠"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ToggleRightDock",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "切换右侧停靠"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ToggleWorktreeSecurity",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::ToggleZoom",
+      "namespace": "workspace",
+      "aliases_zh": [
+        "最大化当前面板"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "workspace::Unfollow",
+      "namespace": "workspace",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::DecreaseBufferFontSize",
+      "namespace": "zed",
+      "aliases_zh": [
+        "减小编辑器字体"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::DecreaseUiFontSize",
+      "namespace": "zed",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::Extensions",
+      "namespace": "zed",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::IncreaseBufferFontSize",
+      "namespace": "zed",
+      "aliases_zh": [
+        "增大编辑器字体"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::IncreaseUiFontSize",
+      "namespace": "zed",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::NoAction",
+      "namespace": "zed",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::OpenKeymap",
+      "namespace": "zed",
+      "aliases_zh": [
+        "打开快捷键设置"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::OpenKeymapFile",
+      "namespace": "zed",
+      "aliases_zh": [
+        "打开 keymap 文件"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::OpenSettings",
+      "namespace": "zed",
+      "aliases_zh": [
+        "打开设置",
+        "打开 settings"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::OpenSettingsFile",
+      "namespace": "zed",
+      "aliases_zh": [
+        "打开设置文件"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::Quit",
+      "namespace": "zed",
+      "aliases_zh": [
+        "退出",
+        "退出 Zed"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::ResetBufferFontSize",
+      "namespace": "zed",
+      "aliases_zh": [
+        "重置编辑器字号"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::ResetUiFontSize",
+      "namespace": "zed",
+      "aliases_zh": [],
+      "docs": "https://zed.dev/docs/key-bindings"
+    },
+    {
+      "action": "zed::ToggleFullScreen",
+      "namespace": "zed",
+      "aliases_zh": [
+        "全屏切换"
+      ],
+      "docs": "https://zed.dev/docs/key-bindings"
+    }
+  ]
+}

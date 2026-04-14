@@ -1,0 +1,112 @@
+{
+  "$schema_version": "0.2",
+  "$description": "Zed tasks.json 白名单：任务对象结构、Zed 提供的变量、常用模板。tasks.json 根是对象数组。",
+  "$docs": "https://zed.dev/docs/tasks",
+  "$task_shape": {
+    "label": "string — 必填，显示名",
+    "command": "string — 必填",
+    "args": "string[]",
+    "cwd": "string?",
+    "env": "object?",
+    "use_new_terminal": "boolean?",
+    "allow_concurrent_runs": "boolean?",
+    "reveal": "always | never",
+    "hide": "never | always | on_success",
+    "shell": "system | { program, args }",
+    "tags": "string[]"
+  },
+  "variables": [
+    { "name": "ZED_FILE",           "desc": "当前活动文件绝对路径" },
+    { "name": "ZED_FILENAME",       "desc": "当前活动文件名（含扩展名）" },
+    { "name": "ZED_DIRNAME",        "desc": "当前活动文件所在目录" },
+    { "name": "ZED_RELATIVE_FILE",  "desc": "当前文件相对 worktree 根的相对路径" },
+    { "name": "ZED_STEM",           "desc": "当前文件名去扩展名部分" },
+    { "name": "ZED_WORKTREE_ROOT",  "desc": "当前 worktree 根目录" },
+    { "name": "ZED_WORKTREE_NAME",  "desc": "当前 worktree 目录名" },
+    { "name": "ZED_ROW",            "desc": "光标所在行" },
+    { "name": "ZED_COLUMN",         "desc": "光标所在列" },
+    { "name": "ZED_SELECTED_TEXT",  "desc": "当前选中文本" },
+    { "name": "ZED_SYMBOL",         "desc": "光标附近 LSP 符号名" }
+  ],
+  "templates": [
+    {
+      "id": "run_current_file_python",
+      "aliases_zh": ["运行当前 Python 文件"],
+      "stack": ["python"],
+      "task": {
+        "label": "Run: $ZED_FILENAME",
+        "command": "python",
+        "args": ["$ZED_FILE"],
+        "cwd": "$ZED_WORKTREE_ROOT",
+        "reveal": "always"
+      }
+    },
+    {
+      "id": "pytest_current_file",
+      "aliases_zh": ["pytest 当前文件"],
+      "stack": ["python"],
+      "task": {
+        "label": "pytest: $ZED_RELATIVE_FILE",
+        "command": "pytest",
+        "args": ["$ZED_RELATIVE_FILE", "-v"],
+        "cwd": "$ZED_WORKTREE_ROOT"
+      }
+    },
+    {
+      "id": "npm_run_dev",
+      "aliases_zh": ["启动前端 dev"],
+      "stack": ["node", "ts", "js"],
+      "task": {
+        "label": "npm run dev",
+        "command": "npm",
+        "args": ["run", "dev"],
+        "cwd": "$ZED_WORKTREE_ROOT",
+        "reveal": "always"
+      }
+    },
+    {
+      "id": "npm_test",
+      "aliases_zh": ["npm 测试"],
+      "stack": ["node", "ts", "js"],
+      "task": {
+        "label": "npm test",
+        "command": "npm",
+        "args": ["test"],
+        "cwd": "$ZED_WORKTREE_ROOT"
+      }
+    },
+    {
+      "id": "cargo_build",
+      "aliases_zh": ["cargo 构建"],
+      "stack": ["rust"],
+      "task": {
+        "label": "cargo build",
+        "command": "cargo",
+        "args": ["build"],
+        "cwd": "$ZED_WORKTREE_ROOT"
+      }
+    },
+    {
+      "id": "cargo_test",
+      "aliases_zh": ["cargo 测试"],
+      "stack": ["rust"],
+      "task": {
+        "label": "cargo test",
+        "command": "cargo",
+        "args": ["test"],
+        "cwd": "$ZED_WORKTREE_ROOT"
+      }
+    },
+    {
+      "id": "go_test",
+      "aliases_zh": ["go 测试"],
+      "stack": ["go"],
+      "task": {
+        "label": "go test ./...",
+        "command": "go",
+        "args": ["test", "./..."],
+        "cwd": "$ZED_WORKTREE_ROOT"
+      }
+    }
+  ]
+}

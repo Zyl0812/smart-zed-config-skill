@@ -1,0 +1,4278 @@
+{
+  "$schema_version": "0.2",
+  "$description": "Zed settings.json 白名单。从官方默认 settings 提取全部 195 个顶层字段；高频项补充了中文/英文别名与枚举。",
+  "$docs": "https://zed.dev/docs/reference/all-settings",
+  "$entry_shape": {
+    "aliases_zh": "string[]",
+    "aliases_en": "string[]",
+    "key_path": "dot.path.in.json",
+    "type": "boolean | number | string | array | object | any",
+    "enum": "（可选）允许值列表",
+    "default": "官方默认值（原样）",
+    "scope": [
+      "global",
+      "project"
+    ],
+    "children": "（object 类型）子键列表",
+    "docs": "参考 URL"
+  },
+  "entries": [
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "project_name",
+      "type": "any",
+      "default": null,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "主题",
+        "配色主题"
+      ],
+      "aliases_en": [
+        "theme",
+        "color scheme"
+      ],
+      "key_path": "theme",
+      "type": "object",
+      "default": {
+        "mode": "system",
+        "light": "One Light",
+        "dark": "One Dark"
+      },
+      "scope": [
+        "global"
+      ],
+      "children": [
+        "dark",
+        "light",
+        "mode"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "图标主题"
+      ],
+      "aliases_en": [
+        "icon theme"
+      ],
+      "key_path": "icon_theme",
+      "type": "string",
+      "default": "Zed (Default)",
+      "scope": [
+        "global"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "基础快捷键",
+        "快捷键预设"
+      ],
+      "aliases_en": [
+        "base keymap"
+      ],
+      "key_path": "base_keymap",
+      "type": "string",
+      "enum": [
+        "VSCode",
+        "Atom",
+        "JetBrains",
+        "None",
+        "SublimeText",
+        "TextMate"
+      ],
+      "default": "VSCode",
+      "scope": [
+        "global"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "编辑器字体",
+        "代码字体"
+      ],
+      "aliases_en": [
+        "editor font",
+        "buffer font"
+      ],
+      "key_path": "buffer_font_family",
+      "type": "string",
+      "default": ".ZedMono",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "buffer_font_fallbacks",
+      "type": "any",
+      "default": null,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "buffer_font_features",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "编辑器字号",
+        "代码字号"
+      ],
+      "aliases_en": [
+        "editor font size"
+      ],
+      "key_path": "buffer_font_size",
+      "type": "number",
+      "default": 15,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "编辑器字重"
+      ],
+      "aliases_en": [
+        "buffer font weight"
+      ],
+      "key_path": "buffer_font_weight",
+      "type": "number",
+      "default": 400,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "行高"
+      ],
+      "aliases_en": [
+        "line height"
+      ],
+      "key_path": "buffer_line_height",
+      "type": "string",
+      "enum": [
+        "comfortable",
+        "standard"
+      ],
+      "default": "comfortable",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "界面字体",
+        "UI 字体"
+      ],
+      "aliases_en": [
+        "ui font"
+      ],
+      "key_path": "ui_font_family",
+      "type": "string",
+      "default": ".ZedSans",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "ui_font_fallbacks",
+      "type": "any",
+      "default": null,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "ui_font_features",
+      "type": "object",
+      "default": {
+        "calt": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "calt"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "ui_font_weight",
+      "type": "number",
+      "default": 400,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "界面字号",
+        "UI 字号"
+      ],
+      "aliases_en": [
+        "ui font size"
+      ],
+      "key_path": "ui_font_size",
+      "type": "number",
+      "default": 16,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "agent_ui_font_size",
+      "type": "any",
+      "default": null,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "agent_buffer_font_size",
+      "type": "number",
+      "default": 12,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "unnecessary_code_fade",
+      "type": "number",
+      "default": 0.3,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "active_pane_modifiers",
+      "type": "object",
+      "default": {
+        "border_size": 0.0,
+        "inactive_opacity": 1.0
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "border_size",
+        "inactive_opacity"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "bottom_dock_layout",
+      "type": "string",
+      "default": "contained",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "pane_split_direction_horizontal",
+      "type": "string",
+      "default": "down",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "pane_split_direction_vertical",
+      "type": "string",
+      "default": "right",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "centered_layout",
+      "type": "object",
+      "default": {
+        "left_padding": 0.2,
+        "right_padding": 0.2
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "left_padding",
+        "right_padding"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "image_viewer",
+      "type": "object",
+      "default": {
+        "unit": "binary"
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "unit"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "multi_cursor_modifier",
+      "type": "string",
+      "default": "alt",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "vim 模式"
+      ],
+      "aliases_en": [
+        "vim mode"
+      ],
+      "key_path": "vim_mode",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "helix 模式"
+      ],
+      "aliases_en": [
+        "helix mode"
+      ],
+      "key_path": "helix_mode",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "悬停提示"
+      ],
+      "aliases_en": [
+        "hover popover"
+      ],
+      "key_path": "hover_popover_enabled",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "hover_popover_delay",
+      "type": "number",
+      "default": 300,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "退出前确认"
+      ],
+      "aliases_en": [
+        "confirm quit"
+      ],
+      "key_path": "confirm_quit",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "启动时恢复"
+      ],
+      "aliases_en": [
+        "restore on startup"
+      ],
+      "key_path": "restore_on_startup",
+      "type": "string",
+      "enum": [
+        "last_session",
+        "last_workspace",
+        "none"
+      ],
+      "default": "last_session",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "restore_on_file_reopen",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "close_on_file_delete",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "close_panel_on_toggle",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "drop_target_size",
+      "type": "number",
+      "default": 0.2,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "when_closing_with_no_tabs",
+      "type": "string",
+      "default": "platform_default",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "on_last_window_closed",
+      "type": "string",
+      "default": "platform_default",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "text_rendering_mode",
+      "type": "string",
+      "default": "platform_default",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "zoomed_padding",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "window_decorations",
+      "type": "string",
+      "default": "client",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "use_system_path_prompts",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "use_system_prompts",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "光标闪烁"
+      ],
+      "aliases_en": [
+        "cursor blink"
+      ],
+      "key_path": "cursor_blink",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "光标形状"
+      ],
+      "aliases_en": [
+        "cursor shape"
+      ],
+      "key_path": "cursor_shape",
+      "type": "string",
+      "enum": [
+        "bar",
+        "block",
+        "underline",
+        "hollow"
+      ],
+      "default": "bar",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "隐藏鼠标"
+      ],
+      "aliases_en": [
+        "hide mouse"
+      ],
+      "key_path": "hide_mouse",
+      "type": "string",
+      "enum": [
+        "never",
+        "on_typing",
+        "on_typing_and_movement"
+      ],
+      "default": "on_typing_and_movement",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "snippet_sort_order",
+      "type": "string",
+      "default": "inline",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "当前行高亮"
+      ],
+      "aliases_en": [
+        "current line highlight"
+      ],
+      "key_path": "current_line_highlight",
+      "type": "string",
+      "enum": [
+        "none",
+        "gutter",
+        "line",
+        "all"
+      ],
+      "default": "all",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "同词高亮",
+        "选中高亮"
+      ],
+      "aliases_en": [
+        "selection highlight"
+      ],
+      "key_path": "selection_highlight",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "rounded_selection",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "lsp_highlight_debounce",
+      "type": "number",
+      "default": 75,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "minimum_contrast_for_highlights",
+      "type": "number",
+      "default": 45,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "输入时自动补全"
+      ],
+      "aliases_en": [
+        "show completions on input"
+      ],
+      "key_path": "show_completions_on_input",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "补全显示文档"
+      ],
+      "aliases_en": [
+        "show completion documentation"
+      ],
+      "key_path": "show_completion_documentation",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "colorize_brackets",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "completion_menu_scrollbar",
+      "type": "string",
+      "default": "never",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "completion_detail_alignment",
+      "type": "string",
+      "default": "left",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "diff_view_style",
+      "type": "string",
+      "default": "split",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "minimum_split_diff_width",
+      "type": "number",
+      "default": 100,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "签名帮助自动弹出"
+      ],
+      "aliases_en": [
+        "auto signature help"
+      ],
+      "key_path": "auto_signature_help",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "show_signature_help_after_edits",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "行内代码动作"
+      ],
+      "aliases_en": [
+        "inline code actions"
+      ],
+      "key_path": "inline_code_actions",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "drag_and_drop_selection",
+      "type": "object",
+      "default": {
+        "enabled": true,
+        "delay": 300
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "delay",
+        "enabled"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "go_to_definition_fallback",
+      "type": "string",
+      "default": "find_all_references",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "诊断最大级别"
+      ],
+      "aliases_en": [
+        "diagnostics max severity"
+      ],
+      "key_path": "diagnostics_max_severity",
+      "type": "string",
+      "enum": [
+        "off",
+        "error",
+        "warning",
+        "info",
+        "hint",
+        "all"
+      ],
+      "default": "all",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "显示换行参考线"
+      ],
+      "aliases_en": [
+        "show wrap guides"
+      ],
+      "key_path": "show_wrap_guides",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "换行参考线",
+        "标尺"
+      ],
+      "aliases_en": [
+        "wrap guides",
+        "rulers"
+      ],
+      "key_path": "wrap_guides",
+      "type": "array",
+      "default": [],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "redact_private_values",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "expand_excerpt_lines",
+      "type": "number",
+      "default": 5,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "excerpt_context_lines",
+      "type": "number",
+      "default": 2,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "private_files",
+      "type": "array",
+      "default": [
+        "**/.env*",
+        "***.key",
+        "***.crt",
+        "**/secrets.yml"
+      ],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "use_on_type_format",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "自动闭合括号"
+      ],
+      "aliases_en": [
+        "use autoclose"
+      ],
+      "key_path": "use_autoclose",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "自动包裹选中文本"
+      ],
+      "aliases_en": [
+        "auto surround"
+      ],
+      "key_path": "use_auto_surround",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "自动缩进"
+      ],
+      "aliases_en": [
+        "auto indent"
+      ],
+      "key_path": "auto_indent",
+      "type": "string",
+      "enum": [
+        "syntax_aware",
+        "preserve_indent",
+        "none"
+      ],
+      "default": "syntax_aware",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "粘贴时自动缩进"
+      ],
+      "aliases_en": [
+        "auto indent on paste"
+      ],
+      "key_path": "auto_indent_on_paste",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "always_treat_brackets_as_autoclosed",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "allow_rewrap",
+      "type": "string",
+      "default": "in_comments",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "编辑预测",
+        "智能补全预测"
+      ],
+      "aliases_en": [
+        "edit predictions"
+      ],
+      "key_path": "show_edit_predictions",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "edit_predictions_disabled_in",
+      "type": "array",
+      "default": [],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "显示空白字符"
+      ],
+      "aliases_en": [
+        "show whitespaces"
+      ],
+      "key_path": "show_whitespaces",
+      "type": "string",
+      "enum": [
+        "selection",
+        "none",
+        "all",
+        "boundary",
+        "trailing"
+      ],
+      "default": "selection",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "whitespace_map",
+      "type": "object",
+      "default": {
+        "space": "•",
+        "tab": "→"
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "space",
+        "tab"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "calls",
+      "type": "object",
+      "default": {
+        "mute_on_join": false,
+        "share_on_join": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "mute_on_join",
+        "share_on_join"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "工具栏"
+      ],
+      "aliases_en": [
+        "toolbar"
+      ],
+      "key_path": "toolbar",
+      "type": "object",
+      "default": {
+        "breadcrumbs": true,
+        "quick_actions": true,
+        "selections_menu": true,
+        "agent_review": true,
+        "code_actions": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "agent_review",
+        "breadcrumbs",
+        "code_actions",
+        "quick_actions",
+        "selections_menu"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "use_system_window_tabs",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "标题栏"
+      ],
+      "aliases_en": [
+        "title bar"
+      ],
+      "key_path": "title_bar",
+      "type": "object",
+      "default": {
+        "show_branch_icon": false,
+        "show_branch_name": true,
+        "show_project_items": true,
+        "show_onboarding_banner": true,
+        "show_user_picture": true,
+        "show_user_menu": true,
+        "show_sign_in": true,
+        "show_menus": false,
+        "button_layout": "platform_default"
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "button_layout",
+        "show_branch_icon",
+        "show_branch_name",
+        "show_menus",
+        "show_onboarding_banner",
+        "show_project_items",
+        "show_sign_in",
+        "show_user_menu",
+        "show_user_picture"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "audio",
+      "type": "object",
+      "default": {
+        "experimental.auto_microphone_volume": false,
+        "experimental.output_audio_device": null,
+        "experimental.input_audio_device": null
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "experimental.auto_microphone_volume",
+        "experimental.input_audio_device",
+        "experimental.output_audio_device"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "滚动条"
+      ],
+      "aliases_en": [
+        "scrollbar"
+      ],
+      "key_path": "scrollbar",
+      "type": "object",
+      "default": {
+        "show": "auto",
+        "cursors": true,
+        "git_diff": true,
+        "search_results": true,
+        "selected_text": true,
+        "selected_symbol": true,
+        "diagnostics": "all",
+        "axes": {
+          "horizontal": true,
+          "vertical": true
+        }
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "axes",
+        "cursors",
+        "diagnostics",
+        "git_diff",
+        "search_results",
+        "selected_symbol",
+        "selected_text",
+        "show"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "小地图",
+        "缩略图"
+      ],
+      "aliases_en": [
+        "minimap"
+      ],
+      "key_path": "minimap",
+      "type": "object",
+      "default": {
+        "show": "never",
+        "display_in": "active_editor",
+        "thumb": "always",
+        "thumb_border": "left_open",
+        "current_line_highlight": null,
+        "max_width_columns": 80
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "current_line_highlight",
+        "display_in",
+        "max_width_columns",
+        "show",
+        "thumb",
+        "thumb_border"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "middle_click_paste",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "double_click_in_multibuffer",
+      "type": "string",
+      "default": "select",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "行号栏",
+        "装订线"
+      ],
+      "aliases_en": [
+        "gutter"
+      ],
+      "key_path": "gutter",
+      "type": "object",
+      "default": {
+        "line_numbers": true,
+        "runnables": true,
+        "breakpoints": true,
+        "folds": true,
+        "min_line_number_digits": 4
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "breakpoints",
+        "folds",
+        "line_numbers",
+        "min_line_number_digits",
+        "runnables"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "缩进参考线"
+      ],
+      "aliases_en": [
+        "indent guides"
+      ],
+      "key_path": "indent_guides",
+      "type": "object",
+      "default": {
+        "enabled": true,
+        "line_width": 1,
+        "active_line_width": 1,
+        "coloring": "fixed",
+        "background_coloring": "disabled"
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "active_line_width",
+        "background_coloring",
+        "coloring",
+        "enabled",
+        "line_width"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "scroll_beyond_last_line",
+      "type": "string",
+      "default": "one_page",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "vertical_scroll_margin",
+      "type": "number",
+      "default": 3,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "autoscroll_on_clicks",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "horizontal_scroll_margin",
+      "type": "number",
+      "default": 5,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "scroll_sensitivity",
+      "type": "number",
+      "default": 1.0,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "fast_scroll_sensitivity",
+      "type": "number",
+      "default": 4.0,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "sticky_scroll",
+      "type": "object",
+      "default": {
+        "enabled": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "enabled"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "相对行号"
+      ],
+      "aliases_en": [
+        "relative line numbers"
+      ],
+      "key_path": "relative_line_numbers",
+      "type": "string",
+      "enum": [
+        "disabled",
+        "relative",
+        "hybrid"
+      ],
+      "default": "disabled",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "search_wrap",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "搜索设置"
+      ],
+      "aliases_en": [
+        "search"
+      ],
+      "key_path": "search",
+      "type": "object",
+      "default": {
+        "button": true,
+        "whole_word": false,
+        "case_sensitive": false,
+        "include_ignored": false,
+        "regex": false,
+        "center_on_match": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "button",
+        "case_sensitive",
+        "center_on_match",
+        "include_ignored",
+        "regex",
+        "whole_word"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "以光标词作为搜索初值"
+      ],
+      "aliases_en": [
+        "seed search from cursor"
+      ],
+      "key_path": "seed_search_query_from_cursor",
+      "type": "string",
+      "enum": [
+        "always",
+        "selection",
+        "never"
+      ],
+      "default": "always",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "use_smartcase_search",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "内嵌提示"
+      ],
+      "aliases_en": [
+        "inlay hints"
+      ],
+      "key_path": "inlay_hints",
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "show_type_hints": true,
+        "show_parameter_hints": true,
+        "show_value_hints": true,
+        "show_other_hints": true,
+        "show_background": false,
+        "edit_debounce_ms": 700,
+        "scroll_debounce_ms": 50,
+        "toggle_on_modifiers_press": {
+          "control": false,
+          "shift": false,
+          "alt": false,
+          "platform": false,
+          "function": false
+        }
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "edit_debounce_ms",
+        "enabled",
+        "scroll_debounce_ms",
+        "show_background",
+        "show_other_hints",
+        "show_parameter_hints",
+        "show_type_hints",
+        "show_value_hints",
+        "toggle_on_modifiers_press"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "resize_all_panels_in_dock",
+      "type": "array",
+      "default": [
+        "left"
+      ],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "项目面板",
+        "文件树"
+      ],
+      "aliases_en": [
+        "project panel",
+        "file tree"
+      ],
+      "key_path": "project_panel",
+      "type": "object",
+      "default": {
+        "button": true,
+        "hide_gitignore": false,
+        "default_width": 240,
+        "dock": "left",
+        "entry_spacing": "comfortable",
+        "file_icons": true,
+        "folder_icons": true,
+        "git_status": true,
+        "indent_size": 20,
+        "auto_reveal_entries": true,
+        "starts_open": true,
+        "auto_fold_dirs": true,
+        "bold_folder_labels": false,
+        "scrollbar": {
+          "show": null,
+          "horizontal_scroll": true
+        },
+        "show_diagnostics": "all",
+        "sticky_scroll": true,
+        "indent_guides": {
+          "show": "always"
+        },
+        "sort_mode": "directories_first",
+        "diagnostic_badges": false,
+        "git_status_indicator": false,
+        "drag_and_drop": true,
+        "hide_root": false,
+        "hide_hidden": false,
+        "auto_open": {
+          "on_create": true,
+          "on_paste": true,
+          "on_drop": true
+        }
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "auto_fold_dirs",
+        "auto_open",
+        "auto_reveal_entries",
+        "bold_folder_labels",
+        "button",
+        "default_width",
+        "diagnostic_badges",
+        "dock",
+        "drag_and_drop",
+        "entry_spacing",
+        "file_icons",
+        "folder_icons",
+        "git_status",
+        "git_status_indicator",
+        "hide_gitignore",
+        "hide_hidden",
+        "hide_root",
+        "indent_guides",
+        "indent_size",
+        "scrollbar",
+        "show_diagnostics",
+        "sort_mode",
+        "starts_open",
+        "sticky_scroll"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "大纲面板"
+      ],
+      "aliases_en": [
+        "outline panel"
+      ],
+      "key_path": "outline_panel",
+      "type": "object",
+      "default": {
+        "button": true,
+        "default_width": 300,
+        "dock": "left",
+        "file_icons": true,
+        "folder_icons": true,
+        "git_status": true,
+        "indent_size": 20,
+        "auto_reveal_entries": true,
+        "auto_fold_dirs": true,
+        "indent_guides": {
+          "show": "always"
+        },
+        "scrollbar": {
+          "show": null
+        },
+        "expand_outlines_with_depth": 100
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "auto_fold_dirs",
+        "auto_reveal_entries",
+        "button",
+        "default_width",
+        "dock",
+        "expand_outlines_with_depth",
+        "file_icons",
+        "folder_icons",
+        "git_status",
+        "indent_guides",
+        "indent_size",
+        "scrollbar"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "协作面板"
+      ],
+      "aliases_en": [
+        "collaboration panel"
+      ],
+      "key_path": "collaboration_panel",
+      "type": "object",
+      "default": {
+        "button": true,
+        "dock": "left",
+        "default_width": 240
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "button",
+        "default_width",
+        "dock"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "Git 面板"
+      ],
+      "aliases_en": [
+        "git panel"
+      ],
+      "key_path": "git_panel",
+      "type": "object",
+      "default": {
+        "button": true,
+        "dock": "left",
+        "default_width": 360,
+        "status_style": "icon",
+        "file_icons": false,
+        "folder_icons": true,
+        "fallback_branch_name": "main",
+        "sort_by_path": false,
+        "collapse_untracked_diff": false,
+        "tree_view": false,
+        "starts_open": false,
+        "show_count_badge": false,
+        "scrollbar": {},
+        "diff_stats": true
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "button",
+        "collapse_untracked_diff",
+        "default_width",
+        "diff_stats",
+        "dock",
+        "fallback_branch_name",
+        "file_icons",
+        "folder_icons",
+        "scrollbar",
+        "show_count_badge",
+        "sort_by_path",
+        "starts_open",
+        "status_style",
+        "tree_view"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "message_editor",
+      "type": "object",
+      "default": {
+        "auto_replace_emoji_shortcode": true
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "auto_replace_emoji_shortcode"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "通知面板"
+      ],
+      "aliases_en": [
+        "notification panel"
+      ],
+      "key_path": "notification_panel",
+      "type": "object",
+      "default": {
+        "button": true,
+        "dock": "right",
+        "default_width": 380,
+        "show_count_badge": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "button",
+        "default_width",
+        "dock",
+        "show_count_badge"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "AI 助手",
+        "Agent 面板"
+      ],
+      "aliases_en": [
+        "agent",
+        "ai assistant"
+      ],
+      "key_path": "agent",
+      "type": "object",
+      "default": {
+        "inline_assistant_use_streaming_tools": true,
+        "enabled": true,
+        "button": true,
+        "dock": "right",
+        "flexible": true,
+        "sidebar_side": "left",
+        "default_width": 640,
+        "default_height": 320,
+        "default_model": {
+          "provider": "zed.dev",
+          "model": "claude-sonnet-4",
+          "enable_thinking": false
+        },
+        "model_parameters": [],
+        "tool_permissions": {
+          "default": "confirm",
+          "tools": {}
+        },
+        "single_file_review": false,
+        "enable_feedback": true,
+        "default_profile": "write",
+        "profiles": {
+          "write": {
+            "name": "Write",
+            "enable_all_context_servers": true,
+            "tools": {
+              "copy_path": true,
+              "create_directory": true,
+              "delete_path": true,
+              "diagnostics": true,
+              "edit_file": true,
+              "fetch": true,
+              "list_directory": true,
+              "project_notifications": false,
+              "move_path": true,
+              "now": true,
+              "find_path": true,
+              "read_file": true,
+              "restore_file_from_disk": true,
+              "save_file": true,
+              "open": true,
+              "grep": true,
+              "spawn_agent": true,
+              "terminal": true,
+              "thinking": true,
+              "update_plan": true,
+              "search_web": true
+            }
+          },
+          "ask": {
+            "name": "Ask",
+            "tools": {
+              "diagnostics": true,
+              "fetch": true,
+              "list_directory": true,
+              "project_notifications": false,
+              "now": true,
+              "find_path": true,
+              "read_file": true,
+              "open": true,
+              "grep": true,
+              "spawn_agent": true,
+              "thinking": true,
+              "update_plan": true,
+              "search_web": true
+            }
+          },
+          "minimal": {
+            "name": "Minimal",
+            "enable_all_context_servers": false,
+            "tools": {}
+          }
+        },
+        "new_thread_location": "local_project",
+        "notify_when_agent_waiting": "primary_screen",
+        "play_sound_when_agent_done": false,
+        "expand_edit_card": true,
+        "expand_terminal_card": true,
+        "thinking_display": "auto",
+        "cancel_generation_on_terminal_stop": true,
+        "use_modifier_to_send": false,
+        "message_editor_min_lines": 4,
+        "show_turn_stats": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "button",
+        "cancel_generation_on_terminal_stop",
+        "default_height",
+        "default_model",
+        "default_profile",
+        "default_width",
+        "dock",
+        "enable_feedback",
+        "enabled",
+        "expand_edit_card",
+        "expand_terminal_card",
+        "flexible",
+        "inline_assistant_use_streaming_tools",
+        "message_editor_min_lines",
+        "model_parameters",
+        "new_thread_location",
+        "notify_when_agent_waiting",
+        "play_sound_when_agent_done",
+        "profiles",
+        "show_turn_stats",
+        "sidebar_side",
+        "single_file_review",
+        "thinking_display",
+        "tool_permissions",
+        "use_modifier_to_send"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "show_call_status_icon",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "enable_language_server",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "linked_edits",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "启用的语言服务器"
+      ],
+      "aliases_en": [
+        "language servers"
+      ],
+      "key_path": "language_servers",
+      "type": "array",
+      "default": [
+        "..."
+      ],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "semantic_tokens",
+      "type": "string",
+      "default": "off",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "document_folding_ranges",
+      "type": "string",
+      "default": "off",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "document_symbols",
+      "type": "string",
+      "default": "off",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "自动保存"
+      ],
+      "aliases_en": [
+        "autosave",
+        "auto save"
+      ],
+      "key_path": "autosave",
+      "type": "string",
+      "enum": [
+        "off",
+        "on_focus_change",
+        "on_window_change",
+        {
+          "after_delay": {
+            "milliseconds": "number"
+          }
+        }
+      ],
+      "default": "off",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "max_tabs",
+      "type": "any",
+      "default": null,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "标签栏"
+      ],
+      "aliases_en": [
+        "tab bar"
+      ],
+      "key_path": "tab_bar",
+      "type": "object",
+      "default": {
+        "show": true,
+        "show_nav_history_buttons": true,
+        "show_tab_bar_buttons": true,
+        "show_pinned_tabs_in_separate_row": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "show",
+        "show_nav_history_buttons",
+        "show_pinned_tabs_in_separate_row",
+        "show_tab_bar_buttons"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "标签页"
+      ],
+      "aliases_en": [
+        "tabs"
+      ],
+      "key_path": "tabs",
+      "type": "object",
+      "default": {
+        "git_status": false,
+        "close_position": "right",
+        "file_icons": false,
+        "show_close_button": "hover",
+        "activate_on_close": "history",
+        "show_diagnostics": "off"
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "activate_on_close",
+        "close_position",
+        "file_icons",
+        "git_status",
+        "show_close_button",
+        "show_diagnostics"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "预览标签页"
+      ],
+      "aliases_en": [
+        "preview tabs"
+      ],
+      "key_path": "preview_tabs",
+      "type": "object",
+      "default": {
+        "enabled": true,
+        "enable_preview_from_project_panel": true,
+        "enable_preview_from_file_finder": false,
+        "enable_preview_from_multibuffer": true,
+        "enable_preview_multibuffer_from_code_navigation": false,
+        "enable_preview_file_from_code_navigation": true,
+        "enable_keep_preview_on_code_navigation": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "enable_keep_preview_on_code_navigation",
+        "enable_preview_file_from_code_navigation",
+        "enable_preview_from_file_finder",
+        "enable_preview_from_multibuffer",
+        "enable_preview_from_project_panel",
+        "enable_preview_multibuffer_from_code_navigation",
+        "enabled"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "文件查找器"
+      ],
+      "aliases_en": [
+        "file finder"
+      ],
+      "key_path": "file_finder",
+      "type": "object",
+      "default": {
+        "file_icons": true,
+        "modal_max_width": "small",
+        "skip_focus_for_active_in_search": true,
+        "include_ignored": "smart",
+        "include_channels": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "file_icons",
+        "include_channels",
+        "include_ignored",
+        "modal_max_width",
+        "skip_focus_for_active_in_search"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "保存时移除行尾空白"
+      ],
+      "aliases_en": [
+        "remove trailing whitespace on save"
+      ],
+      "key_path": "remove_trailing_whitespace_on_save",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "换行延续注释"
+      ],
+      "aliases_en": [
+        "extend comment on newline"
+      ],
+      "key_path": "extend_comment_on_newline",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "extend_list_on_newline",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "indent_list_on_tab",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "保存时补末尾换行"
+      ],
+      "aliases_en": [
+        "ensure final newline on save"
+      ],
+      "key_path": "ensure_final_newline_on_save",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "保存时格式化"
+      ],
+      "aliases_en": [
+        "format on save"
+      ],
+      "key_path": "format_on_save",
+      "type": "string",
+      "enum": [
+        "on",
+        "off",
+        "language_server",
+        "prettier"
+      ],
+      "default": "on",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "格式化工具"
+      ],
+      "aliases_en": [
+        "formatter"
+      ],
+      "key_path": "formatter",
+      "type": "string",
+      "enum": [
+        "auto",
+        "language_server",
+        "prettier",
+        {
+          "external": {
+            "command": "string",
+            "arguments": "array"
+          }
+        },
+        {
+          "code_actions": "object"
+        }
+      ],
+      "default": "auto",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "软换行",
+        "自动换行"
+      ],
+      "aliases_en": [
+        "soft wrap"
+      ],
+      "key_path": "soft_wrap",
+      "type": "string",
+      "enum": [
+        "none",
+        "editor_width",
+        "preferred_line_length",
+        "bounded"
+      ],
+      "default": "none",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "首选行宽",
+        "每行字符数"
+      ],
+      "aliases_en": [
+        "preferred line length"
+      ],
+      "key_path": "preferred_line_length",
+      "type": "number",
+      "default": 80,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "使用制表符"
+      ],
+      "aliases_en": [
+        "hard tabs"
+      ],
+      "key_path": "hard_tabs",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "缩进大小",
+        "Tab 宽度"
+      ],
+      "aliases_en": [
+        "tab size"
+      ],
+      "key_path": "tab_size",
+      "type": "number",
+      "default": 4,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "modeline_lines",
+      "type": "number",
+      "default": 5,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "调试器列表"
+      ],
+      "aliases_en": [
+        "debuggers"
+      ],
+      "key_path": "debuggers",
+      "type": "array",
+      "default": [],
+      "scope": [
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "word_diff_enabled",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "遥测"
+      ],
+      "aliases_en": [
+        "telemetry"
+      ],
+      "key_path": "telemetry",
+      "type": "object",
+      "default": {
+        "diagnostics": true,
+        "metrics": true
+      },
+      "scope": [
+        "global"
+      ],
+      "children": [
+        "diagnostics",
+        "metrics"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "禁用 AI"
+      ],
+      "aliases_en": [
+        "disable ai"
+      ],
+      "key_path": "disable_ai",
+      "type": "boolean",
+      "default": false,
+      "scope": [
+        "global"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "自动更新"
+      ],
+      "aliases_en": [
+        "auto update"
+      ],
+      "key_path": "auto_update",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "lsp_document_colors",
+      "type": "string",
+      "default": "inlay",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "诊断"
+      ],
+      "aliases_en": [
+        "diagnostics"
+      ],
+      "key_path": "diagnostics",
+      "type": "object",
+      "default": {
+        "button": true,
+        "include_warnings": true,
+        "lsp_pull_diagnostics": {
+          "enabled": true,
+          "debounce_ms": 50
+        },
+        "inline": {
+          "enabled": false,
+          "update_debounce_ms": 150,
+          "padding": 4,
+          "min_column": 0,
+          "max_severity": null
+        }
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "button",
+        "include_warnings",
+        "inline",
+        "lsp_pull_diagnostics"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "文件扫描排除"
+      ],
+      "aliases_en": [
+        "file scan exclusions"
+      ],
+      "key_path": "file_scan_exclusions",
+      "type": "array",
+      "default": [
+        "**/.git",
+        "**/.svn",
+        "**/.hg",
+        "**/.jj",
+        "**/.sl",
+        "**/.repo",
+        "**/CVS",
+        "**/.DS_Store",
+        "**/Thumbs.db",
+        "**/.classpath",
+        "**/.settings"
+      ],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "文件扫描包含"
+      ],
+      "aliases_en": [
+        "file scan inclusions"
+      ],
+      "key_path": "file_scan_inclusions",
+      "type": "array",
+      "default": [
+        ".env*"
+      ],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "隐藏文件"
+      ],
+      "aliases_en": [
+        "hidden files"
+      ],
+      "key_path": "hidden_files",
+      "type": "array",
+      "default": [
+        "**/.*"
+      ],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "只读文件"
+      ],
+      "aliases_en": [
+        "read only files"
+      ],
+      "key_path": "read_only_files",
+      "type": "array",
+      "default": [],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "Git 设置"
+      ],
+      "aliases_en": [
+        "git"
+      ],
+      "key_path": "git",
+      "type": "object",
+      "default": {
+        "disable_git": false,
+        "enable_status": true,
+        "enable_diff": true,
+        "git_gutter": "tracked_files",
+        "gutter_debounce": 0,
+        "inline_blame": {
+          "enabled": true,
+          "delay_ms": 0,
+          "padding": 7,
+          "show_commit_summary": false,
+          "min_column": 0
+        },
+        "blame": {
+          "show_avatar": true
+        },
+        "branch_picker": {
+          "show_author_name": true
+        },
+        "hunk_style": "staged_hollow",
+        "path_style": "file_name_first",
+        "worktree_directory": "../worktrees"
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "blame",
+        "branch_picker",
+        "disable_git",
+        "enable_diff",
+        "enable_status",
+        "git_gutter",
+        "gutter_debounce",
+        "hunk_style",
+        "inline_blame",
+        "path_style",
+        "worktree_directory"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "Git 托管提供方"
+      ],
+      "aliases_en": [
+        "git hosting providers"
+      ],
+      "key_path": "git_hosting_providers",
+      "type": "array",
+      "default": [],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "load_direnv",
+      "type": "string",
+      "default": "direct",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "编辑预测配置"
+      ],
+      "aliases_en": [
+        "edit predictions"
+      ],
+      "key_path": "edit_predictions",
+      "type": "object",
+      "default": {
+        "provider": "zed",
+        "disabled_globs": [
+          "**/.env*",
+          "***.key",
+          "***.crt",
+          "**/.dev.vars",
+          "**/secrets.yml",
+          "**/.zed/settings.json",
+          "zed/settings.json",
+          "zed/keymap.json"
+        ],
+        "mode": "eager",
+        "copilot": {
+          "enterprise_uri": null,
+          "proxy": null,
+          "proxy_no_verify": null,
+          "enable_next_edit_suggestions": true
+        },
+        "codestral": {
+          "api_url": "https://codestral.mistral.ai",
+          "model": "codestral-latest",
+          "max_tokens": 150
+        },
+        "ollama": {
+          "api_url": "http://localhost:11434",
+          "model": "qwen2.5-coder:7b-base",
+          "prompt_format": "infer",
+          "max_output_tokens": 64
+        },
+        "open_ai_compatible_api": {
+          "api_url": "",
+          "model": "",
+          "prompt_format": "infer",
+          "max_output_tokens": 64
+        }
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "codestral",
+        "copilot",
+        "disabled_globs",
+        "mode",
+        "ollama",
+        "open_ai_compatible_api",
+        "provider"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "日记"
+      ],
+      "aliases_en": [
+        "journal"
+      ],
+      "key_path": "journal",
+      "type": "object",
+      "default": {
+        "path": "~",
+        "hour_format": "hour12"
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "hour_format",
+        "path"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "状态栏"
+      ],
+      "aliases_en": [
+        "status bar"
+      ],
+      "key_path": "status_bar",
+      "type": "object",
+      "default": {
+        "experimental.show": true,
+        "show_active_file": false,
+        "active_language_button": true,
+        "cursor_position_button": true,
+        "line_endings_button": false,
+        "active_encoding_button": "non_utf8"
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "active_encoding_button",
+        "active_language_button",
+        "cursor_position_button",
+        "experimental.show",
+        "line_endings_button",
+        "show_active_file"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "终端"
+      ],
+      "aliases_en": [
+        "terminal"
+      ],
+      "key_path": "terminal",
+      "type": "object",
+      "default": {
+        "shell": "system",
+        "dock": "bottom",
+        "flexible": true,
+        "default_width": 640,
+        "default_height": 320,
+        "working_directory": "current_project_directory",
+        "blinking": "terminal_controlled",
+        "cursor_shape": "block",
+        "alternate_scroll": "on",
+        "option_as_meta": false,
+        "copy_on_select": false,
+        "keep_selection_on_copy": true,
+        "button": true,
+        "env": {},
+        "line_height": "standard",
+        "detect_venv": {
+          "on": {
+            "directories": [
+              ".env",
+              "env",
+              ".venv",
+              "venv"
+            ],
+            "activate_script": "default",
+            "conda_manager": "auto"
+          }
+        },
+        "toolbar": {
+          "breadcrumbs": false
+        },
+        "scrollbar": {
+          "show": null
+        },
+        "font_weight": 400,
+        "max_scroll_history_lines": 10000,
+        "scroll_multiplier": 1.0,
+        "minimum_contrast": 45,
+        "path_hyperlink_regexes": [
+          "File \"(?<path>[^\"]+)\", line (?<line>[0-9]+)",
+          [
+            "(?x)",
+            "(?<path>",
+            "    (",
+            "        # multi-char path: first char (not opening delimiter, space, or box drawing char)",
+            "        [^({\\[<\"'`\\ \\u2500-\\u257F]",
+            "        # middle chars: non-space, and colon/paren only if not followed by digit/paren/space",
+            "        ([^\\ :(]|[:(][^0-9()\\ ])*",
+            "        # last char: not closing delimiter or colon",
+            "        [^()}\\]>\"'`.,;:\\ ]",
+            "    |",
+            "        # single-char path: not delimiter, punctuation, space, or box drawing char",
+            "        [^(){}\\[\\]<>\"'`.,;:\\ \\u2500-\\u257F]",
+            "    )",
+            "    # optional line/column suffix (included in path for PathWithPosition::parse_str)",
+            "    (:+[0-9]+(:[0-9]+)?|:?\\([0-9]+([,:]?[0-9]+)?\\))?",
+            ")"
+          ]
+        ],
+        "path_hyperlink_timeout_ms": 1,
+        "show_count_badge": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "alternate_scroll",
+        "blinking",
+        "button",
+        "copy_on_select",
+        "cursor_shape",
+        "default_height",
+        "default_width",
+        "detect_venv",
+        "dock",
+        "env",
+        "flexible",
+        "font_weight",
+        "keep_selection_on_copy",
+        "line_height",
+        "max_scroll_history_lines",
+        "minimum_contrast",
+        "option_as_meta",
+        "path_hyperlink_regexes",
+        "path_hyperlink_timeout_ms",
+        "scroll_multiplier",
+        "scrollbar",
+        "shell",
+        "show_count_badge",
+        "toolbar",
+        "working_directory"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "格式化时的代码动作"
+      ],
+      "aliases_en": [
+        "code actions on format"
+      ],
+      "key_path": "code_actions_on_format",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "任务集成"
+      ],
+      "aliases_en": [
+        "tasks"
+      ],
+      "key_path": "tasks",
+      "type": "object",
+      "default": {
+        "variables": {},
+        "enabled": true,
+        "prefer_lsp": true
+      },
+      "scope": [
+        "project"
+      ],
+      "children": [
+        "enabled",
+        "prefer_lsp",
+        "variables"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "文件类型关联"
+      ],
+      "aliases_en": [
+        "file types"
+      ],
+      "key_path": "file_types",
+      "type": "object",
+      "default": {
+        "JSONC": [
+          "**/.zed.vscode*.json",
+          "**/{zed,Zed}/{settings,keymap,tasks,debug}.json",
+          "tsconfig*.json"
+        ],
+        "Markdown": [
+          ".rules",
+          ".cursorrules",
+          ".windsurfrules",
+          ".clinerules"
+        ],
+        "Shell Script": [
+          ".env.*"
+        ]
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "JSONC",
+        "Markdown",
+        "Shell Script"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "Node 运行时"
+      ],
+      "aliases_en": [
+        "node"
+      ],
+      "key_path": "node",
+      "type": "object",
+      "default": {
+        "ignore_system_version": false,
+        "path": null,
+        "npm_path": null
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "ignore_system_version",
+        "npm_path",
+        "path"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "自动安装扩展"
+      ],
+      "aliases_en": [
+        "auto install extensions"
+      ],
+      "key_path": "auto_install_extensions",
+      "type": "object",
+      "default": {
+        "html": true
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "html"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "granted_extension_capabilities",
+      "type": "array",
+      "default": [
+        {
+          "kind": "process:exec",
+          "command": "*",
+          "args": [
+            "**"
+          ]
+        },
+        {
+          "kind": "download_file",
+          "host": "*",
+          "path": [
+            "**"
+          ]
+        },
+        {
+          "kind": "npm:install",
+          "package": "*"
+        }
+      ],
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "补全设置"
+      ],
+      "aliases_en": [
+        "completions"
+      ],
+      "key_path": "completions",
+      "type": "object",
+      "default": {
+        "words": "fallback",
+        "words_min_length": 3,
+        "lsp": true,
+        "lsp_fetch_timeout_ms": 0,
+        "lsp_insert_mode": "replace_suffix"
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "lsp",
+        "lsp_fetch_timeout_ms",
+        "lsp_insert_mode",
+        "words",
+        "words_min_length"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "语言级设置"
+      ],
+      "aliases_en": [
+        "languages"
+      ],
+      "key_path": "languages",
+      "type": "object",
+      "default": {
+        "Astro": {
+          "language_servers": [
+            "astro-language-server",
+            "..."
+          ],
+          "prettier": {
+            "allowed": true,
+            "plugins": [
+              "prettier-plugin-astro"
+            ]
+          }
+        },
+        "Blade": {
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "C": {
+          "format_on_save": "off",
+          "use_on_type_format": false,
+          "prettier": {
+            "allowed": false
+          }
+        },
+        "C++": {
+          "format_on_save": "off",
+          "use_on_type_format": false,
+          "prettier": {
+            "allowed": false
+          }
+        },
+        "CSharp": {
+          "language_servers": [
+            "roslyn",
+            "!omnisharp",
+            "..."
+          ]
+        },
+        "CSS": {
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "Dart": {
+          "tab_size": 2
+        },
+        "Diff": {
+          "show_edit_predictions": false,
+          "remove_trailing_whitespace_on_save": false,
+          "ensure_final_newline_on_save": false
+        },
+        "EEx": {
+          "language_servers": [
+            "elixir-ls",
+            "!expert",
+            "!next-ls",
+            "!lexical",
+            "..."
+          ]
+        },
+        "Elixir": {
+          "language_servers": [
+            "elixir-ls",
+            "!expert",
+            "!next-ls",
+            "!lexical",
+            "!emmet-language-server",
+            "..."
+          ]
+        },
+        "Elm": {
+          "tab_size": 4
+        },
+        "Erlang": {
+          "language_servers": [
+            "erlang-ls",
+            "!elp",
+            "..."
+          ]
+        },
+        "Git Commit": {
+          "allow_rewrap": "anywhere",
+          "soft_wrap": "editor_width",
+          "preferred_line_length": 72
+        },
+        "Go": {
+          "hard_tabs": true,
+          "code_actions_on_format": {
+            "source.organizeImports": true
+          },
+          "debuggers": [
+            "Delve"
+          ]
+        },
+        "GraphQL": {
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "HEEx": {
+          "language_servers": [
+            "elixir-ls",
+            "!expert",
+            "!next-ls",
+            "!lexical",
+            "..."
+          ]
+        },
+        "HTML": {
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "HTML+ERB": {
+          "language_servers": [
+            "herb",
+            "!ruby-lsp",
+            "..."
+          ]
+        },
+        "Java": {
+          "prettier": {
+            "allowed": true,
+            "plugins": [
+              "prettier-plugin-java"
+            ]
+          }
+        },
+        "JavaScript": {
+          "language_servers": [
+            "!typescript-language-server",
+            "vtsls",
+            "..."
+          ],
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "JSON": {
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "JSONC": {
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "JS+ERB": {
+          "language_servers": [
+            "!ruby-lsp",
+            "..."
+          ]
+        },
+        "Kotlin": {
+          "language_servers": [
+            "!kotlin-language-server",
+            "kotlin-lsp",
+            "..."
+          ]
+        },
+        "LaTeX": {
+          "formatter": "language_server",
+          "language_servers": [
+            "texlab",
+            "..."
+          ],
+          "prettier": {
+            "allowed": true,
+            "plugins": [
+              "prettier-plugin-latex"
+            ]
+          }
+        },
+        "Markdown": {
+          "format_on_save": "off",
+          "use_on_type_format": false,
+          "remove_trailing_whitespace_on_save": false,
+          "allow_rewrap": "anywhere",
+          "soft_wrap": "editor_width",
+          "completions": {
+            "words": "disabled"
+          },
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "PHP": {
+          "language_servers": [
+            "phpactor",
+            "!intelephense",
+            "!phptools",
+            "..."
+          ],
+          "prettier": {
+            "allowed": true,
+            "plugins": [
+              "@prettier/plugin-php"
+            ],
+            "parser": "php"
+          }
+        },
+        "Plain Text": {
+          "allow_rewrap": "anywhere",
+          "soft_wrap": "editor_width",
+          "completions": {
+            "words": "disabled"
+          }
+        },
+        "Proto": {
+          "language_servers": [
+            "buf",
+            "!protols",
+            "!protobuf-language-server",
+            "..."
+          ]
+        },
+        "Python": {
+          "code_actions_on_format": {
+            "source.organizeImports.ruff": true
+          },
+          "formatter": {
+            "language_server": {
+              "name": "ruff"
+            }
+          },
+          "debuggers": [
+            "Debugpy"
+          ],
+          "language_servers": [
+            "basedpyright",
+            "ruff",
+            "!ty",
+            "!pyrefly",
+            "!pyright",
+            "!pylsp",
+            "..."
+          ]
+        },
+        "Ruby": {
+          "language_servers": [
+            "solargraph",
+            "!ruby-lsp",
+            "!rubocop",
+            "!sorbet",
+            "!steep",
+            "!kanayago",
+            "..."
+          ]
+        },
+        "Rust": {
+          "debuggers": [
+            "CodeLLDB"
+          ]
+        },
+        "SCSS": {
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "Starlark": {
+          "language_servers": [
+            "starpls",
+            "!buck2-lsp",
+            "!tilt",
+            "..."
+          ]
+        },
+        "Svelte": {
+          "language_servers": [
+            "svelte-language-server",
+            "..."
+          ],
+          "prettier": {
+            "allowed": true,
+            "plugins": [
+              "prettier-plugin-svelte"
+            ]
+          }
+        },
+        "TSX": {
+          "language_servers": [
+            "!typescript-language-server",
+            "vtsls",
+            "..."
+          ],
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "Twig": {
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "TypeScript": {
+          "language_servers": [
+            "!typescript-language-server",
+            "vtsls",
+            "..."
+          ],
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "SystemVerilog": {
+          "format_on_save": "off",
+          "language_servers": [
+            "!slang",
+            "..."
+          ],
+          "use_on_type_format": false
+        },
+        "Vue.js": {
+          "language_servers": [
+            "vue-language-server",
+            "vtsls",
+            "..."
+          ],
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "XML": {
+          "prettier": {
+            "allowed": true,
+            "plugins": [
+              "@prettier/plugin-xml"
+            ]
+          }
+        },
+        "YAML": {
+          "prettier": {
+            "allowed": true
+          }
+        },
+        "YAML+ERB": {
+          "language_servers": [
+            "!ruby-lsp",
+            "..."
+          ]
+        },
+        "Zig": {
+          "language_servers": [
+            "zls",
+            "..."
+          ]
+        }
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "Astro",
+        "Blade",
+        "C",
+        "C++",
+        "CSS",
+        "CSharp",
+        "Dart",
+        "Diff",
+        "EEx",
+        "Elixir",
+        "Elm",
+        "Erlang",
+        "Git Commit",
+        "Go",
+        "GraphQL",
+        "HEEx",
+        "HTML",
+        "HTML+ERB",
+        "JS+ERB",
+        "JSON",
+        "JSONC",
+        "Java",
+        "JavaScript",
+        "Kotlin",
+        "LaTeX",
+        "Markdown",
+        "PHP",
+        "Plain Text",
+        "Proto",
+        "Python",
+        "Ruby",
+        "Rust",
+        "SCSS",
+        "Starlark",
+        "Svelte",
+        "SystemVerilog",
+        "TSX",
+        "Twig",
+        "TypeScript",
+        "Vue.js",
+        "XML",
+        "YAML",
+        "YAML+ERB",
+        "Zig"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "语言模型提供方"
+      ],
+      "aliases_en": [
+        "language models"
+      ],
+      "key_path": "language_models",
+      "type": "object",
+      "default": {
+        "anthropic": {
+          "api_url": "https://api.anthropic.com"
+        },
+        "bedrock": {},
+        "google": {
+          "api_url": "https://generativelanguage.googleapis.com"
+        },
+        "ollama": {
+          "api_url": "http://localhost:11434"
+        },
+        "openai": {
+          "api_url": "https://api.openai.com/v1"
+        },
+        "openai_compatible": {},
+        "opencode": {
+          "api_url": "https://opencode.ai/zen"
+        },
+        "open_router": {
+          "api_url": "https://openrouter.ai/api/v1"
+        },
+        "lmstudio": {
+          "api_url": "http://localhost:1234/api/v0"
+        },
+        "deepseek": {
+          "api_url": "https://api.deepseek.com/v1"
+        },
+        "mistral": {
+          "api_url": "https://api.mistral.ai/v1"
+        },
+        "vercel": {
+          "api_url": "https://api.v0.dev/v1"
+        },
+        "vercel_ai_gateway": {
+          "api_url": "https://ai-gateway.vercel.sh/v1"
+        },
+        "x_ai": {
+          "api_url": "https://api.x.ai/v1"
+        },
+        "zed.dev": {}
+      },
+      "scope": [
+        "global"
+      ],
+      "children": [
+        "anthropic",
+        "bedrock",
+        "deepseek",
+        "google",
+        "lmstudio",
+        "mistral",
+        "ollama",
+        "open_router",
+        "openai",
+        "openai_compatible",
+        "opencode",
+        "vercel",
+        "vercel_ai_gateway",
+        "x_ai",
+        "zed.dev"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "会话"
+      ],
+      "aliases_en": [
+        "session"
+      ],
+      "key_path": "session",
+      "type": "object",
+      "default": {
+        "restore_unsaved_buffers": true,
+        "trust_all_worktrees": false
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "restore_unsaved_buffers",
+        "trust_all_worktrees"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "Prettier 设置"
+      ],
+      "aliases_en": [
+        "prettier"
+      ],
+      "key_path": "prettier",
+      "type": "object",
+      "default": {
+        "allowed": false,
+        "plugins": [],
+        "parser": ""
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "allowed",
+        "parser",
+        "plugins"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "jsx_tag_auto_close",
+      "type": "object",
+      "default": {
+        "enabled": true
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "enabled"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "LSP 语言服务器配置"
+      ],
+      "aliases_en": [
+        "lsp"
+      ],
+      "key_path": "lsp",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "调试适配器设置"
+      ],
+      "aliases_en": [
+        "dap",
+        "debug adapter"
+      ],
+      "key_path": "dap",
+      "type": "object",
+      "default": {
+        "CodeLLDB": {
+          "env": {
+            "RUST_LOG": "info"
+          }
+        }
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "CodeLLDB"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "global_lsp_settings",
+      "type": "object",
+      "default": {
+        "button": true,
+        "request_timeout": 120,
+        "notifications": {
+          "dismiss_timeout_ms": 5000
+        },
+        "semantic_token_rules": []
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "button",
+        "notifications",
+        "request_timeout",
+        "semantic_token_rules"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "Jupyter"
+      ],
+      "aliases_en": [
+        "jupyter"
+      ],
+      "key_path": "jupyter",
+      "type": "object",
+      "default": {
+        "enabled": true,
+        "kernel_selections": {}
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "enabled",
+        "kernel_selections"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "REPL"
+      ],
+      "aliases_en": [
+        "repl"
+      ],
+      "key_path": "repl",
+      "type": "object",
+      "default": {
+        "max_columns": 128,
+        "max_lines": 32,
+        "output_max_height_lines": 0,
+        "output_max_width_columns": 0
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "max_columns",
+        "max_lines",
+        "output_max_height_lines",
+        "output_max_width_columns"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "Vim 设置"
+      ],
+      "aliases_en": [
+        "vim"
+      ],
+      "key_path": "vim",
+      "type": "object",
+      "default": {
+        "default_mode": "normal",
+        "toggle_relative_line_numbers": false,
+        "use_system_clipboard": "always",
+        "use_smartcase_find": false,
+        "gdefault": false,
+        "highlight_on_yank_duration": 200,
+        "custom_digraphs": {},
+        "cursor_shape": {
+          "normal": "block",
+          "replace": "underline",
+          "visual": "block",
+          "insert": "inherit"
+        }
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "cursor_shape",
+        "custom_digraphs",
+        "default_mode",
+        "gdefault",
+        "highlight_on_yank_duration",
+        "toggle_relative_line_numbers",
+        "use_smartcase_find",
+        "use_system_clipboard"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "which-key 提示"
+      ],
+      "aliases_en": [
+        "which key"
+      ],
+      "key_path": "which_key",
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "delay_ms": 1000
+      },
+      "scope": [
+        "global"
+      ],
+      "children": [
+        "delay_ms",
+        "enabled"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "server_url",
+      "type": "string",
+      "default": "https://zed.dev",
+      "scope": [
+        "global"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "preview",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "nightly",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "stable",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "dev",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "linux",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "macos",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "windows",
+      "type": "object",
+      "default": {
+        "languages": {
+          "PHP": {
+            "language_servers": [
+              "intelephense",
+              "!phpactor",
+              "!phptools",
+              "..."
+            ]
+          }
+        }
+      },
+      "scope": [
+        "global"
+      ],
+      "children": [
+        "languages"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "line_indicator_format",
+      "type": "string",
+      "default": "long",
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "代理"
+      ],
+      "aliases_en": [
+        "proxy"
+      ],
+      "key_path": "proxy",
+      "type": "string",
+      "default": "",
+      "scope": [
+        "global"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "命令别名"
+      ],
+      "aliases_en": [
+        "command aliases"
+      ],
+      "key_path": "command_aliases",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "SSH 连接"
+      ],
+      "aliases_en": [
+        "ssh connections"
+      ],
+      "key_path": "ssh_connections",
+      "type": "array",
+      "default": [],
+      "scope": [
+        "global"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "read_ssh_config",
+      "type": "boolean",
+      "default": true,
+      "scope": [
+        "global"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "context_server_timeout",
+      "type": "number",
+      "default": 60,
+      "scope": [
+        "global",
+        "project"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "MCP 上下文服务器"
+      ],
+      "aliases_en": [
+        "context servers",
+        "mcp servers"
+      ],
+      "key_path": "context_servers",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "Agent 服务器"
+      ],
+      "aliases_en": [
+        "agent servers"
+      ],
+      "key_path": "agent_servers",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [
+        "调试器"
+      ],
+      "aliases_en": [
+        "debugger"
+      ],
+      "key_path": "debugger",
+      "type": "object",
+      "default": {
+        "stepping_granularity": "line",
+        "save_breakpoints": true,
+        "timeout": 2000,
+        "dock": "bottom",
+        "log_dap_communications": true,
+        "format_dap_log_messages": true,
+        "button": true
+      },
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [
+        "button",
+        "dock",
+        "format_dap_log_messages",
+        "log_dap_communications",
+        "save_breakpoints",
+        "stepping_granularity",
+        "timeout"
+      ],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "profiles",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    },
+    {
+      "aliases_zh": [],
+      "aliases_en": [],
+      "key_path": "log",
+      "type": "object",
+      "default": {},
+      "scope": [
+        "global",
+        "project"
+      ],
+      "children": [],
+      "docs": "https://zed.dev/docs/reference/all-settings"
+    }
+  ]
+}

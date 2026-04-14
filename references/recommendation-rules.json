@@ -1,0 +1,154 @@
+{
+  "$schema_version": "0.2",
+  "$description": "推荐规则。global 面向新手开箱；project 基于检测到的栈给建议。patch 的每个 key 必须在 zed-settings-map.json 中存在。",
+  "global": {
+    "$shape": {
+      "id": "短标识",
+      "title": "中文标题",
+      "target": "settings.json",
+      "scope": "global",
+      "patch": "object — 要合并进 settings.json 的最小 JSON",
+      "risk": "low | medium",
+      "rationale": "为什么推荐"
+    },
+    "items": [
+      {
+        "id": "autosave_focus_change",
+        "title": "失去焦点时自动保存",
+        "target": "settings.json",
+        "scope": "global",
+        "patch": { "autosave": "on_focus_change" },
+        "risk": "low",
+        "rationale": "切走编辑器即保存，几乎不会误操作。"
+      },
+      {
+        "id": "format_on_save",
+        "title": "保存时自动格式化",
+        "target": "settings.json",
+        "scope": "global",
+        "patch": { "format_on_save": "on" },
+        "risk": "low",
+        "rationale": "依赖语言服务器或项目 formatter；无则退化为 no-op。"
+      },
+      {
+        "id": "relative_line_numbers",
+        "title": "相对行号",
+        "target": "settings.json",
+        "scope": "global",
+        "patch": { "relative_line_numbers": "relative" },
+        "risk": "low",
+        "rationale": "Vim 用户非常受用，普通用户也能直观看到行距。"
+      },
+      {
+        "id": "ligatures_on",
+        "title": "开启代码连字",
+        "target": "settings.json",
+        "scope": "global",
+        "patch": { "buffer_font_features": { "calt": true } },
+        "risk": "low",
+        "rationale": "视觉体验更好；字体不支持则无效。"
+      },
+      {
+        "id": "confirm_quit",
+        "title": "退出前确认",
+        "target": "settings.json",
+        "scope": "global",
+        "patch": { "confirm_quit": true },
+        "risk": "low",
+        "rationale": "避免误触 ctrl+q 丢失未保存工作。"
+      },
+      {
+        "id": "preferred_line_length_100",
+        "title": "换行参考线 100",
+        "target": "settings.json",
+        "scope": "global",
+        "patch": { "preferred_line_length": 100, "show_wrap_guides": true },
+        "risk": "low",
+        "rationale": "比默认 80 宽一些，符合当代多数项目风格。"
+      },
+      {
+        "id": "ensure_final_newline",
+        "title": "保存时补末尾换行",
+        "target": "settings.json",
+        "scope": "global",
+        "patch": { "ensure_final_newline_on_save": true, "remove_trailing_whitespace_on_save": true },
+        "risk": "low",
+        "rationale": "符合 POSIX 惯例，diff 更干净。"
+      }
+    ]
+  },
+  "project": {
+    "$shape": {
+      "id": "短标识",
+      "match": "object — 文件 glob 或 dep 关键字，任一命中即可",
+      "target": ".zed/settings.json | .zed/tasks.json | .zed/debug.json",
+      "patch": "object",
+      "rationale": ""
+    },
+    "items": [
+      {
+        "id": "ts_prettier",
+        "match": { "any_of_files": ["tsconfig.json", "package.json"], "any_of_deps": ["prettier"] },
+        "target": ".zed/settings.json",
+        "patch": {
+          "languages": {
+            "TypeScript": { "formatter": "prettier", "format_on_save": "on" },
+            "TSX":        { "formatter": "prettier", "format_on_save": "on" },
+            "JavaScript": { "formatter": "prettier", "format_on_save": "on" }
+          }
+        },
+        "rationale": "TS 项目有 prettier 就把项目级 formatter 指向它。"
+      },
+      {
+        "id": "tailwind_css",
+        "match": { "any_of_files": ["tailwind.config.js", "tailwind.config.ts"] },
+        "target": ".zed/settings.json",
+        "patch": {
+          "languages": {
+            "HTML": { "language_servers": ["tailwindcss-language-server", "..."] },
+            "TSX":  { "language_servers": ["tailwindcss-language-server", "..."] }
+          }
+        },
+        "rationale": "为 Tailwind 项目补充语言服务器。"
+      },
+      {
+        "id": "python_ruff",
+        "match": { "any_of_files": ["pyproject.toml"], "any_of_deps": ["ruff"] },
+        "target": ".zed/settings.json",
+        "patch": {
+          "languages": {
+            "Python": {
+              "formatter": { "external": { "command": "ruff", "arguments": ["format", "-"] } },
+              "format_on_save": "on"
+            }
+          }
+        },
+        "rationale": "ruff 项目统一由 ruff 格式化。"
+      },
+      {
+        "id": "python_debug",
+        "match": { "any_of_files": ["pyproject.toml", "requirements.txt", "setup.py"] },
+        "target": ".zed/debug.json",
+        "patch_kind": "append_adapter_template",
+        "adapter": "Debugpy",
+        "rationale": "Python 项目通常需要 Debugpy 调当前文件，对应 zed-debug-map.json 的 Debugpy 模板。"
+      },
+      {
+        "id": "rust_build_task",
+        "match": { "any_of_files": ["Cargo.toml"] },
+        "target": ".zed/tasks.json",
+        "patch_kind": "append_template",
+        "template_id": "cargo_build",
+        "rationale": "Rust 项目默认加一个 cargo build 任务。"
+      },
+      {
+        "id": "go_test_task",
+        "match": { "any_of_files": ["go.mod"] },
+        "target": ".zed/tasks.json",
+        "patch_kind": "append_template",
+        "template_id": "go_test",
+        "rationale": "Go 项目默认加一个 go test ./... 任务。"
+      }
+    ]
+  }
+}
